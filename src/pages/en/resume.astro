@@ -1,0 +1,160 @@
+---
+import Cv from '../../layouts/Cv.astro'
+---
+
+<Cv
+  lang="en"
+  title="Resume | Samuel Molinari"
+  description="Resume of Samuel Molinari, Full Stack Software Engineer: Tog Lab, CISS, Software Engineering at UTFPR and AWS Cloud Practitioner."
+  pdf="/assets/resume-samuel-molinari-en.pdf"
+  labels={{ portfolio: 'Portfolio', pdf: 'Download PDF' }}
+>
+  <header>
+    <div>
+      <h1>Samuel Molinari</h1>
+      <p class="title">Software Engineer · Full Stack · TypeScript</p>
+    </div>
+    <div class="contact">
+      Paraná, Brazil (UTC−3) · Remote<br />
+      +55 46 99925-7166<br />
+      samuelmolinari8@gmail.com<br />
+      <a href="https://www.linkedin.com/in/samuel-molinari">linkedin.com/in/samuel-molinari</a><br />
+      <a href="https://github.com/Alucsky">github.com/Alucsky</a><br />
+      <a href="https://samuelmolinari.dev/en/">samuelmolinari.dev</a>
+    </div>
+  </header>
+
+  <p>
+    Full stack Software Engineer with 2+ years of professional experience shipping TypeScript products end to end:
+    NestJS APIs, Next.js web apps, React Native mobile apps and the AWS infrastructure behind them. Recent work includes
+    moving facial recognition from client devices to an AWS Lambda, offline-first check-in with idempotent sync, and LGPD
+    (Brazil's GDPR) compliance for biometric data. I use AI-assisted development daily (Claude Code, MCP) to move faster
+    while keeping technical decisions and code review standards in my hands. AWS Certified Cloud Practitioner.
+  </p>
+
+  <h2>Skills</h2>
+  <ul class="skills">
+    <li>TypeScript · Node.js</li>
+    <li>NestJS · Prisma · SQL</li>
+    <li>Next.js · React</li>
+    <li>React Native · Expo</li>
+    <li>AWS (Lambda, ECS, ECR, Cognito)</li>
+    <li>Docker · GitHub Actions</li>
+    <li>Jest · e2e tests · TDD</li>
+    <li>AI-assisted dev (Claude Code, MCP)</li>
+    <li>Scrum · Lean Inception</li>
+  </ul>
+
+  <h2>Experience</h2>
+
+  <ul class="job-head">
+    <li>
+      <strong>Tog Lab</strong> · Remote · Jan 2026 – Present<br />
+      <strong>Full Stack Developer</strong>
+    </li>
+  </ul>
+  <p class="job-intro">
+    Event management platform piloted by a large Brazilian credit cooperative. I work across the three repositories (API,
+    web, mobile app) and the AWS infrastructure in a Scrum squad.
+  </p>
+  <ul>
+    <li>
+      Owned participant check-in/check-out across API, web and app, with four input methods: NFC, QR code, manual and
+      facial recognition.
+    </li>
+    <li>
+      Moved facial embedding extraction (512-dimension vectors) from web and mobile clients to a containerized AWS Lambda,
+      removing ~2,000 lines of duplicated computer-vision code and the dependency on the operator's hardware. Matching by
+      cosine similarity with multi-frame quorum and up to 5 faces per participant.
+    </li>
+    <li>
+      Built offline QR check-in in the mobile app with idempotent sync keyed by a device-generated ID, so retries never
+      create duplicates (covered by e2e tests).
+    </li>
+    <li>
+      Implemented LGPD compliance for biometric data: consent, revocation with immediate deletion of face vectors, and a
+      daily retention job; uploaded images never touch disk, storage or logs.
+    </li>
+    <li>Cut response time in critical navigation flows from 7s to 3s (−57%) and image loading from ~7s to 2s (−71%).</li>
+    <li>
+      Led the Design System epic: aligned 16 Chakra UI component recipes with Figma and created semantic color tokens.
+      Automated the workflow with a Claude Code skill (Jira card → Figma measurements → implementation → visual diff
+      page), delivering a sprint's worth of work in 16 hours with zero review comments on the PRs.
+    </li>
+    <li>
+      Shipped full product modules (API + UI): configurable event landing page with live preview, trackable links with
+      Google Analytics OAuth, lead scoring and event cost control.
+    </li>
+    <li>
+      Set up Google Wallet and Apple Wallet event passes, including Apple developer certificates; maintain deploys to ECS
+      and Lambda via GitHub Actions.
+    </li>
+  </ul>
+
+  <ul class="job-head">
+    <li>
+      <strong>Tog Lab</strong> · Remote · Feb 2025 – Jan 2026<br />
+      <strong>Software Development Intern</strong>
+    </li>
+  </ul>
+  <ul>
+    <li>
+      Farm management product for small and mid-sized rural producers: React Native/Expo app, NestJS + Prisma APIs,
+      OpenWeather integration, CI/CD support and releases to Google Play and the App Store.
+    </li>
+    <li>
+      Applied SOLID and TDD from the first deliveries; took part in product discovery, usability tests and design thinking
+      workshops to define the MVP.
+    </li>
+  </ul>
+
+  <ul class="job-head">
+    <li>
+      <strong>CISS S.A.</strong> · On-site · Aug 2024 – Dec 2024<br />
+      <strong>Software Developer (Trainee)</strong>
+    </li>
+  </ul>
+  <ul>
+    <li>
+      Built embedded UI with C++, Qt and QML for CISSBox, a Raspberry Pi point-of-sale device with 10,000+ units sold in
+      Latin America: automatic printer detection, system tests and simulated fiscal receipts.
+    </li>
+  </ul>
+
+  <h2>Projects</h2>
+  <ul>
+    <li>
+      <strong>Freelance websites for local businesses</strong> – design and code for real clients (TCS sewing machines,
+      Hemilly Nails, Doce Cannoli): static sites, multilingual, deployed on Cloudflare Workers with local SEO.
+    </li>
+    <li>
+      <strong>Pratada</strong> (in progress) – social app where friends guess each other's meal calories, with React
+      Native, NestJS and Next.js. <a href="https://pratada.app">pratada.app</a>
+    </li>
+    <li>
+      <strong>RPN Calculator</strong> (in progress) – free financial calculator PWA in Portuguese, offline, no
+      dependencies, 99 mobile performance on Lighthouse.
+    </li>
+    <li>
+      <strong>mcp-demo-server</strong> – Model Context Protocol server in TypeScript with automated tests and Zod schema
+      validation.
+    </li>
+    <li>
+      <strong>android-hce-nfc-tester</strong> – React Native (Expo) app that emulates NFC tags via Host Card Emulation to
+      test NFC reading without physical tags.
+    </li>
+  </ul>
+
+  <h2>Education &amp; Certifications</h2>
+  <ul>
+    <li>B.Sc. Software Engineering – Federal University of Technology – Paraná (UTFPR), 2026 – 2029 (in progress).</li>
+    <li>AWS Certified Cloud Practitioner (CLF-C02) – Aug 2026.</li>
+    <li>
+      Rocketseat – React Native, NestJS and Next.js courses (2025) · Startup Weekend Dois Vizinhos by Techstars – formed and
+      led the team to the final pitch (2024).
+    </li>
+  </ul>
+
+  <h2>Languages</h2>
+  <p>Portuguese – native · English – intermediate (B1), currently studying.</p>
+</Cv>

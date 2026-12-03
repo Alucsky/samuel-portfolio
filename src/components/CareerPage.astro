@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from './PageHero.astro'
+import { type Lang, abs, url } from '../i18n/routes'
+import { career } from '../i18n/career'
+import { ui } from '../i18n/ui'
+import { person, breadcrumbs } from '../i18n/schema'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const c = career[lang]
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs(url('career', lang)!), mainEntity: person },
+  breadcrumbs(lang, 'career', c.crumb, ui[lang].home),
+]
+---
+
+<Base lang={lang} route="career" title={c.title} description={c.description} jsonLd={jsonLd}>
+  <PageHero eyebrow={c.eyebrow} title={c.h1} lead={c.lead}>
+    <div class="hero-cta">
+      <a class="btn" href={url('resume', lang)}>{c.cv} <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href={c.pdf} download>{c.pdfLabel}</a>
+    </div>
+  </PageHero>
+
+  <section id="jornada" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">{c.jobsEyebrow}</p>
+        <h2 set:html={c.jobsTitle} />
+      </header>
+      <ol class="timeline">
+        {
+          c.jobs.map((j) => (
+            <li class="job reveal">
+              <div class="job-when">
+                {j.when} <span>{j.until}</span>
+              </div>
+              <div class="job-what">
+                <h3>{j.role}</h3>
+                <p class="job-where">{j.where}</p>
+                <ul>
+                  {j.items.map((it) => (
+                    <li>{it}</li>
+                  ))}
+                </ul>
+                <p class="tags">
+                  {j.tags.map((t) => (
+                    <span>{t}</span>
+                  ))}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="formacao" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">{c.eduEyebrow}</p>
+        <h2 set:html={c.eduTitle} />
+      </header>
+      <div class="edu-grid">
+        {
+          [
+            [c.eduCol, c.edu],
+            [c.certCol, c.certs],
+          ].map(([col, rows]) => (
+            <div class="edu-col reveal">
+              <h3 class="col-title">{col as string}</h3>
+              <ul class="rows">
+                {(rows as typeof c.certs).map((r) => (
+                  <li class={r.star ? 'star' : undefined}>
+                    <span class="row-when">{r.when}</span>
+                    <div>
+                      <b>{r.title}</b>
+                      <span>
+                        {r.link && (
+                          <a href={r.link[0]} target="_blank" rel="noopener">
+                            {r.link[1]}
+                          </a>
+                        )}
+                        {r.sub}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

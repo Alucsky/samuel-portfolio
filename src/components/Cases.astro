@@ -1,0 +1,323 @@
+---
+import type { Lang } from '../i18n/routes'
+import { cases, diagram } from '../i18n/home'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const list = cases[lang]
+const d = diagram[lang]
+---
+
+<div class="cases">
+  <div class="case-list">
+    {
+      list.map((c, i) => (
+        <article class="case" data-step={i} data-label={c.label}>
+          <span class="case-n">{String(i + 1).padStart(2, '0')}</span>
+          <div class="case-body">
+            <h3>{c.title}</h3>
+            <p set:html={c.text} />
+            {c.facts.length > 0 && (
+              <ul class="case-facts">
+                {c.facts.map(([b, t]) => (
+                  <li>
+                    <b>{b}</b> {t}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p class="tags">
+              {c.tags.map((t) => (
+                <span>{t}</span>
+              ))}
+            </p>
+          </div>
+          <figure class="case-visual">
+            {i === 0 && (
+              <svg viewBox="0 0 480 360" role="img" class="d-facial" aria-label={d.a1}>
+                <g transform="translate(0 -26)">
+                  <g class="v-pop" style="--d:0s">
+                    <rect class="v-node" x="22" y="96" width="78" height="58" rx="8" />
+                    <rect class="v-node" x="30" y="112" width="78" height="58" rx="8" />
+                    <rect class="v-node v-node-hi" x="38" y="128" width="78" height="58" rx="8" />
+                    <circle class="v-accent-stroke" cx="77" cy="152" r="13" />
+                    <circle class="v-accent-fill" cx="72" cy="149" r="1.8" />
+                    <circle class="v-accent-fill" cx="82" cy="149" r="1.8" />
+                    <path class="v-accent-stroke" d="M71 157 q6 5 12 0" />
+                    <text class="v-label" x="38" y="214">{d.frames}</text>
+                    <text class="v-sub" x="38" y="230">{d.noDisk}</text>
+                  </g>
+                  <path class="v-flow" d="M124 157 H176" />
+                  <g class="v-pop" style="--d:0.25s">
+                    <rect class="v-box" x="180" y="96" width="132" height="122" rx="14" />
+                    <text class="v-kicker" x="196" y="120">AWS LAMBDA</text>
+                    <text class="v-strong" x="196" y="146">{d.emb1}</text>
+                    <text class="v-strong" x="196" y="166">{d.emb2}</text>
+                    <text class="v-sub" x="196" y="200">{d.ecr}</text>
+                  </g>
+                  <path class="v-flow" d="M316 157 H352" />
+                  <g class="v-pop" style="--d:0.5s">
+                    <g class="v-bars v-eq">
+                      <rect x="358" y="128" width="5" height="58" rx="2" />
+                      <rect x="367" y="146" width="5" height="40" rx="2" />
+                      <rect x="376" y="118" width="5" height="68" rx="2" />
+                      <rect x="385" y="152" width="5" height="34" rx="2" />
+                      <rect x="394" y="136" width="5" height="50" rx="2" />
+                      <rect x="403" y="160" width="5" height="26" rx="2" />
+                      <rect x="412" y="124" width="5" height="62" rx="2" />
+                      <rect x="421" y="142" width="5" height="44" rx="2" />
+                      <rect x="430" y="156" width="5" height="30" rx="2" />
+                      <rect x="439" y="132" width="5" height="54" rx="2" />
+                      <rect x="448" y="148" width="5" height="38" rx="2" />
+                    </g>
+                    <text class="v-label" x="358" y="214">{d.vec}</text>
+                  </g>
+                  <path class="v-flow" d="M405 236 V262 H330" />
+                  <g class="v-pop" style="--d:0.75s">
+                    <rect class="v-chip" x="150" y="244" width="176" height="38" rx="19" />
+                    <text class="v-mono" x="238" y="268" text-anchor="middle">{d.cos}</text>
+                  </g>
+                  <path class="v-flow" d="M146 263 H112" />
+                  <g class="v-pop" style="--d:1s">
+                    <rect class="v-chip v-chip-on" x="22" y="244" width="86" height="38" rx="19" />
+                    <text class="v-on" x="65" y="268" text-anchor="middle">{d.checkin}</text>
+                  </g>
+                  <g class="v-pop" style="--d:1.15s">
+                    <text class="v-sub" x="22" y="318">{d.facialFoot}</text>
+                  </g>
+                  <circle class="v-packet" r="4">
+                    <animateMotion dur="2.6s" repeatCount="indefinite" path="M124 157 H176 M316 157 H352" />
+                  </circle>
+                  <circle class="v-packet" r="4">
+                    <animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M405 236 V262 H330 M146 263 H112" />
+                  </circle>
+                  <rect class="v-ring" x="22" y="244" width="86" height="38" rx="19" />
+                </g>
+              </svg>
+            )}
+            {i === 1 && (
+              <svg viewBox="0 0 480 360" role="img" aria-label={d.a2}>
+                <g class="v-pop" style="--d:0s">
+                  <rect class="v-node" x="34" y="44" width="124" height="252" rx="20" />
+                  <rect class="v-line-fill" x="78" y="54" width="36" height="5" rx="2.5" />
+                  <path class="v-accent-stroke" d="M58 82 q20 -14 40 0 M64 89 q14 -9 28 0" />
+                  <path class="v-cut" d="M56 96 L100 72" />
+                  <text class="v-sub" x="106" y="90">{d.offline}</text>
+                </g>
+                <g class="v-pop" style="--d:0.2s">
+                  <rect class="v-item v-queue" style="--q:0s" x="50" y="114" width="92" height="34" rx="8" />
+                  <text class="v-mono-s" x="60" y="135">QR · id a1f9</text>
+                </g>
+                <g class="v-pop" style="--d:0.35s">
+                  <rect class="v-item v-queue" style="--q:0.8s" x="50" y="156" width="92" height="34" rx="8" />
+                  <text class="v-mono-s" x="60" y="177">QR · id 7c02</text>
+                </g>
+                <g class="v-pop" style="--d:0.5s">
+                  <rect class="v-item v-queue" style="--q:1.6s" x="50" y="198" width="92" height="34" rx="8" />
+                  <text class="v-mono-s" x="60" y="219">QR · id e41b</text>
+                </g>
+                <g class="v-pop" style="--d:0.6s">
+                  <text class="v-label" x="50" y="266">{d.queue}</text>
+                </g>
+                <path class="v-flow" d="M162 170 H222" />
+                <g class="v-pop" style="--d:0.7s">
+                  <text class="v-kicker" x="168" y="160">SYNC</text>
+                </g>
+                <g class="v-pop" style="--d:0.8s">
+                  <rect class="v-box" x="226" y="122" width="146" height="96" rx="14" />
+                  <text class="v-kicker" x="242" y="146">API</text>
+                  <text class="v-strong" x="242" y="172">{d.idem}</text>
+                  <text class="v-sub" x="242" y="198">{d.byId}</text>
+                </g>
+                <path class="v-flow" d="M376 170 H398" />
+                <g class="v-pop" style="--d:1s">
+                  <path class="v-node" d="M402 132 V200 a26 9 0 0 0 52 0 V132" />
+                  <ellipse class="v-node" cx="428" cy="132" rx="26" ry="9" />
+                  <path class="v-accent-stroke v-db-fill" d="M408 178 a20 6 0 0 0 40 0" />
+                  <text class="v-label" x="428" y="236" text-anchor="middle">{d.oneRec}</text>
+                </g>
+                <path class="v-loop" d="M300 222 C300 286, 170 290, 112 244" />
+                <path class="v-loop-head" d="M120 240 l-9 3 l3 9" />
+                <g class="v-pop" style="--d:1.1s">
+                  <text class="v-sub" x="196" y="288">{d.sameId}</text>
+                </g>
+                <g class="v-pop" style="--d:1.2s">
+                  <rect class="v-chip v-chip-on" x="196" y="300" width="200" height="34" rx="17" />
+                  <text class="v-on" x="296" y="322" text-anchor="middle">{d.resend}</text>
+                </g>
+                <circle class="v-packet" r="4">
+                  <animateMotion dur="2.4s" repeatCount="indefinite" path="M162 170 H222 M376 170 H398" />
+                </circle>
+                <circle class="v-packet" r="4">
+                  <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M162 170 H222 M376 170 H398" />
+                </circle>
+              </svg>
+            )}
+            {i === 2 && (
+              <svg viewBox="0 0 480 360" role="img" aria-label={d.a3}>
+                <g class="v-pop" style="--d:0s">
+                  <rect class="v-chip" x="22" y="34" width="132" height="34" rx="17" />
+                  <text class="v-mono" x="88" y="56" text-anchor="middle">{d.disk}</text>
+                  <path class="v-cut" d="M44 51 H132" />
+                  <rect class="v-chip" x="174" y="34" width="132" height="34" rx="17" />
+                  <text class="v-mono" x="240" y="56" text-anchor="middle">S3</text>
+                  <path class="v-cut" d="M196 51 H284" />
+                  <rect class="v-chip" x="326" y="34" width="132" height="34" rx="17" />
+                  <text class="v-mono" x="392" y="56" text-anchor="middle">log</text>
+                  <path class="v-cut" d="M348 51 H436" />
+                  <text class="v-sub" x="22" y="92">{d.nowhere}</text>
+                </g>
+                <path class="v-track" d="M72 186 H410" />
+                <path class="v-flow" d="M72 186 H410" />
+                <circle class="v-packet" r="5">
+                  <animateMotion dur="3.2s" repeatCount="indefinite" path="M72 186 H410" />
+                </circle>
+                <g class="v-pop" style="--d:0.25s">
+                  <circle class="v-dot v-dot-on" cx="72" cy="186" r="16" />
+                  <path class="v-on-stroke" d="M65 186 l5 5 l9 -10" />
+                  <text class="v-label" x="72" y="226" text-anchor="middle">{d.consent}</text>
+                </g>
+                <g class="v-pop" style="--d:0.5s">
+                  <circle class="v-dot" cx="186" cy="186" r="16" />
+                  <rect class="v-accent-stroke" x="179" y="184" width="14" height="10" rx="2" />
+                  <path class="v-accent-stroke" d="M182 184 v-4 a4 4 0 0 1 8 0 v4" />
+                  <text class="v-label" x="186" y="226" text-anchor="middle">{d.stored}</text>
+                </g>
+                <g class="v-pop" style="--d:0.75s">
+                  <circle class="v-dot" cx="302" cy="186" r="16" />
+                  <path class="v-accent-stroke" d="M296 180 l12 12 M308 180 l-12 12" />
+                  <text class="v-label" x="302" y="226" text-anchor="middle">{d.revoke}</text>
+                </g>
+                <g class="v-pop" style="--d:1s">
+                  <circle class="v-dot v-dot-on" cx="410" cy="186" r="16" />
+                  <path class="v-on-stroke" d="M403 181 h14 M405 181 v11 h10 v-11 M408 178 h4" />
+                  <text class="v-label" x="410" y="226" text-anchor="middle">{d.del}</text>
+                </g>
+                <g class="v-pop" style="--d:1.2s">
+                  <rect class="v-box" x="248" y="262" width="210" height="64" rx="14" />
+                  <circle class="v-accent-stroke" cx="276" cy="294" r="12" />
+                  <path class="v-accent-stroke" d="M276 287 v7 l5 3" />
+                  <text class="v-strong" x="298" y="290">{d.job}</text>
+                  <text class="v-sub" x="298" y="310">{d.jobSub}</text>
+                  <path class="v-loop" d="M380 258 C400 244, 410 236, 410 210" />
+                </g>
+              </svg>
+            )}
+            {i === 3 && (
+              <svg viewBox="0 0 480 360" role="img" aria-label={d.a4}>
+                <circle class="v-orbit" cx="240" cy="182" r="122" />
+                <g class="v-pop" style="--d:0s">
+                  <circle class="v-box" cx="240" cy="182" r="58" />
+                  <text class="v-kicker" x="240" y="172" text-anchor="middle">SKILL</text>
+                  <text class="v-strong v-strong-s" x="240" y="194" text-anchor="middle">Claude Code</text>
+                </g>
+                <g class="v-pop" style="--d:0.2s">
+                  <rect class="v-step v-chip" x="194" y="42" width="92" height="36" rx="18" style="--s:0s" />
+                  <text class="v-mono" x="240" y="65" text-anchor="middle">{d.jira}</text>
+                </g>
+                <g class="v-pop" style="--d:0.4s">
+                  <rect class="v-step v-chip" x="322" y="118" width="112" height="36" rx="18" style="--s:0.9s" />
+                  <text class="v-mono" x="378" y="141" text-anchor="middle">{d.figma}</text>
+                </g>
+                <g class="v-pop" style="--d:0.6s">
+                  <rect class="v-step v-chip" x="280" y="262" width="138" height="36" rx="18" style="--s:1.8s" />
+                  <text class="v-mono" x="349" y="285" text-anchor="middle">{d.ask}</text>
+                </g>
+                <g class="v-pop" style="--d:0.8s">
+                  <rect class="v-step v-chip" x="72" y="262" width="118" height="36" rx="18" style="--s:2.7s" />
+                  <text class="v-mono" x="131" y="285" text-anchor="middle">{d.comp}</text>
+                </g>
+                <g class="v-pop" style="--d:1s">
+                  <rect class="v-step v-chip v-chip-on" x="40" y="118" width="124" height="36" rx="18" style="--s:3.6s" />
+                  <text class="v-on" x="102" y="141" text-anchor="middle">{d.diff}</text>
+                </g>
+                <g class="v-pop" style="--d:1.2s">
+                  <text class="v-big" x="458" y="58" text-anchor="end">16 h</text>
+                  <text class="v-sub" x="458" y="78" text-anchor="end">{d.sprint}</text>
+                  <text class="v-sub" x="458" y="334" text-anchor="end">{d.zero}</text>
+                </g>
+                <circle class="v-packet" r="5">
+                  <animateMotion dur="4.5s" repeatCount="indefinite" path="M240 60 A122 122 0 1 1 239.9 60" />
+                </circle>
+              </svg>
+            )}
+            {i === 4 && (
+              <svg viewBox="0 0 480 360" role="img" aria-label={d.a5}>
+                <g class="v-pop" style="--d:0s">
+                  <rect class="v-chip" x="22" y="58" width="112" height="34" rx="17" />
+                  <text class="v-mono-s" x="78" y="80" text-anchor="middle">?utm=instagram</text>
+                </g>
+                <g class="v-pop" style="--d:0.12s">
+                  <rect class="v-chip" x="22" y="104" width="112" height="34" rx="17" />
+                  <text class="v-mono-s" x="78" y="126" text-anchor="middle">?utm=whatsapp</text>
+                </g>
+                <g class="v-pop" style="--d:0.24s">
+                  <rect class="v-chip" x="22" y="150" width="112" height="34" rx="17" />
+                  <text class="v-mono-s" x="78" y="172" text-anchor="middle">?utm=email</text>
+                </g>
+                <path class="v-flow" d="M138 75 C156 75, 156 121, 172 121" />
+                <path class="v-flow" d="M138 121 H172" />
+                <path class="v-flow" d="M138 167 C156 167, 156 121, 172 121" />
+                <g class="v-pop" style="--d:0.4s">
+                  <rect class="v-node" x="176" y="52" width="140" height="142" rx="12" />
+                  <path class="v-track" d="M176 72 H316" />
+                  <circle class="v-line-fill" cx="188" cy="62" r="3" />
+                  <circle class="v-line-fill" cx="198" cy="62" r="3" />
+                  <circle class="v-line-fill" cx="208" cy="62" r="3" />
+                  <text class="v-kicker" x="190" y="94">LANDING</text>
+                  <rect class="v-line-fill" x="190" y="104" width="100" height="8" rx="4" />
+                  <rect class="v-line-fill" x="190" y="118" width="70" height="8" rx="4" />
+                  <rect class="v-chip v-chip-on" x="190" y="146" width="96" height="30" rx="15" />
+                  <text class="v-on" x="238" y="165" text-anchor="middle">{d.signup}</text>
+                </g>
+                <path class="v-flow" d="M320 123 H344" />
+                <g class="v-pop" style="--d:0.6s">
+                  <rect class="v-box" x="348" y="70" width="112" height="106" rx="14" />
+                  <text class="v-kicker" x="362" y="94">ANALYTICS</text>
+                  <text class="v-strong" x="362" y="124">OAuth</text>
+                  <text class="v-sub" x="362" y="146">{d.perWs}</text>
+                  <text class="v-sub" x="362" y="162">{d.visits}</text>
+                </g>
+                <path class="v-flow" d="M404 180 V214" />
+                <g class="v-pop" style="--d:0.8s">
+                  <rect class="v-box" x="22" y="218" width="438" height="114" rx="14" />
+                  <text class="v-kicker" x="40" y="242">{d.metrics}</text>
+                  <text class="v-sub" x="442" y="242" text-anchor="end">{d.funnel}</text>
+                  <text class="v-mono-s" x="40" y="270">instagram</text>
+                  <text class="v-mono-s" x="40" y="294">whatsapp</text>
+                  <text class="v-mono-s" x="40" y="318">email</text>
+                  <g class="v-hbars">
+                    <rect x="124" y="261" width="230" height="10" rx="5" />
+                    <rect x="124" y="285" width="300" height="10" rx="5" />
+                    <rect x="124" y="309" width="150" height="10" rx="5" />
+                  </g>
+                </g>
+                <circle class="v-packet" r="4">
+                  <animateMotion dur="2.8s" repeatCount="indefinite" path="M138 121 H172 M320 123 H344 M404 180 V214" />
+                </circle>
+                <circle class="v-packet" r="4">
+                  <animateMotion dur="2.8s" begin="0.9s" repeatCount="indefinite" path="M138 75 C156 75, 156 121, 172 121" />
+                </circle>
+                <circle class="v-packet" r="4">
+                  <animateMotion dur="2.8s" begin="1.8s" repeatCount="indefinite" path="M138 167 C156 167, 156 121, 172 121" />
+                </circle>
+              </svg>
+            )}
+          </figure>
+        </article>
+      ))
+    }
+  </div>
+  <aside class="case-stage">
+    <div class="stage-card">
+      <div class="stage-head">
+        <span class="stage-count"><b>01</b> / <span class="stage-total">05</span></span>
+        <span class="stage-label">{list[0].label}</span>
+      </div>
+      <div class="stage-panels"></div>
+      <div class="stage-progress"></div>
+    </div>
+  </aside>
+</div>

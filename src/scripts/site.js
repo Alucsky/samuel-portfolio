@@ -50,7 +50,7 @@ if (cases.length && stage) {
   const bars = cases.map((c, k) => {
     const btn = document.createElement('button')
     btn.type = 'button'
-    btn.setAttribute('aria-label', `Ir para o caso ${k + 1}`)
+    btn.setAttribute('aria-label', `${document.body.dataset.caseGo || 'Ir para o caso'} ${k + 1}`)
     btn.appendChild(document.createElement('i'))
     progress.appendChild(btn)
     return btn

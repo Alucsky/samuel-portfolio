@@ -1,0 +1,210 @@
+---
+// Currículo em folha A4: layout próprio, pensado para imprimir e virar PDF.
+import { type Lang, abs, alternates, hreflang, htmlLang, url, langs } from '../i18n/routes'
+import { person } from '../i18n/schema'
+
+interface Props {
+  lang: Lang
+  title: string
+  description: string
+  pdf: string
+  labels: { portfolio: string; pdf: string }
+}
+const { lang, title, description, pdf, labels } = Astro.props
+const alts = alternates('resume')
+const jsonLd = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs(url('resume', lang)!), mainEntity: person }
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(url('resume', lang)!)} />
+    {alts.map((a) => <link rel="alternate" hreflang={hreflang[a.lang]} href={abs(a.path)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(url('resume', 'pt')!)} />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global>
+      @page {
+        size: A4;
+        margin: 14mm 17mm;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        background: #eceef1;
+      }
+      body {
+        font-family: 'Inter', Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.4;
+        color: #222;
+        background: #fff;
+        max-width: 210mm;
+        margin: 24px auto;
+        padding: 16mm 18mm;
+        box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
+      }
+      a {
+        color: #0b57d0;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 24px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #cfcfcf;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-family: 'Libre Baskerville', Georgia, serif;
+        font-size: 25pt;
+        line-height: 1.15;
+        color: #2b2b2b;
+      }
+      .title {
+        color: #888;
+        font-size: 12.5pt;
+        margin-top: 8px;
+      }
+      .contact {
+        text-align: right;
+        font-size: 10.6pt;
+        line-height: 1.5;
+        white-space: nowrap;
+      }
+      h2 {
+        font-family: 'Libre Baskerville', Georgia, serif;
+        font-size: 13.5pt;
+        color: #2b2b2b;
+        padding-bottom: 7px;
+        border-bottom: 1px solid #cfcfcf;
+        margin: 20px 0 12px;
+        break-after: avoid;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      li {
+        margin-bottom: 5px;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr 1fr;
+        column-gap: 44px;
+        row-gap: 7px;
+      }
+      .skills li {
+        margin-bottom: 0;
+      }
+      .job-head {
+        list-style: disc;
+        margin-top: 12px;
+        break-after: avoid;
+      }
+      .job-head li {
+        margin-bottom: 0;
+      }
+      .job-intro {
+        margin: 5px 0;
+      }
+      .label {
+        font-style: italic;
+        margin: 5px 0 7px;
+        break-after: avoid;
+      }
+      .sub {
+        font-weight: 700;
+        margin: 12px 0 7px;
+      }
+      .toolbar {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .toolbar a {
+        font: 600 13px 'Inter', sans-serif;
+        padding: 9px 14px;
+        border-radius: 999px;
+        border: 1px solid #222;
+        background: #fff;
+        color: #222;
+        text-decoration: none;
+      }
+      .toolbar a.dark {
+        background: #222;
+        color: #fff;
+      }
+      .toolbar a[aria-current] {
+        background: #e8f6f3;
+        border-color: #0b8576;
+        color: #0b8576;
+      }
+      @media (max-width: 720px) {
+        body {
+          margin: 0;
+          padding: 112px 20px 32px;
+          box-shadow: none;
+        }
+        .toolbar {
+          left: 16px;
+          justify-content: flex-start;
+        }
+        header {
+          flex-direction: column;
+        }
+        .contact {
+          text-align: left;
+        }
+        .skills {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media print {
+        html {
+          background: #fff;
+        }
+        body {
+          margin: 0;
+          padding: 0;
+          max-width: none;
+          box-shadow: none;
+        }
+        .toolbar {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="toolbar">
+      <a href={url('home', lang)}>{labels.portfolio}</a>
+      {
+        langs.map((l) => (
+          <a href={url('resume', l)} hreflang={hreflang[l]} aria-current={l === lang ? 'true' : undefined}>
+            {l.toUpperCase()}
+          </a>
+        ))
+      }
+      <a class="dark" href={pdf} download>{labels.pdf}</a>
+    </nav>
+    <slot />
+  </body>
+</html>

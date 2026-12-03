@@ -1,0 +1,111 @@
+---
+import '../styles/global.css'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { type Lang, type RouteKey, abs, alternates, hreflang, htmlLang, ogLocale, url } from '../i18n/routes'
+import { ui } from '../i18n/ui'
+
+interface Props {
+  lang: Lang
+  route: RouteKey
+  title: string
+  description: string
+  jsonLd?: object | object[]
+  intro?: boolean
+  waText?: string
+  noindex?: boolean
+}
+
+const { lang, route, title, description, jsonLd, intro = false, waText, noindex = false } = Astro.props
+const t = ui[lang]
+const path = url(route, lang)!
+const canonical = abs(path)
+const alts = noindex ? [] : alternates(route)
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
+const ogImage = abs('/assets/og.png')
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {alts.length > 1 && alts.map((a) => <link rel="alternate" hreflang={hreflang[a.lang]} href={abs(a.path)} />)}
+    {alts.length > 1 && <link rel="alternate" hreflang="x-default" href={abs(alts[0].path)} />}
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {alts.filter((a) => a.lang !== lang).map((a) => <meta property="og:locale:alternate" content={ogLocale[a.lang]} />)}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Samuel Molinari, ${t.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline define:vars={{ intro }}>
+      document.documentElement.classList.add('js')
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light')
+      } catch (e) {}
+      // Entrada: só na página inicial, uma vez por sessão, e respeita "reduzir movimento"
+      try {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (!intro || reduce || sessionStorage.getItem('intro') === '1')
+          document.documentElement.classList.add('intro-skip')
+        if (intro) sessionStorage.setItem('intro', '1')
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-case-go={t.caseGo}>
+    <a class="skip" href="#conteudo">{t.skip}</a>
+
+    {
+      intro && (
+        <div class="intro" aria-hidden="true">
+          <div class="intro-inner">
+            <p class="intro-eyebrow">{t.role}</p>
+            <p class="intro-name">
+              <span>
+                <b>Samuel</b>
+              </span>
+              <span>
+                <em>Molinari</em>
+              </span>
+            </p>
+            <div class="intro-bar">
+              <i />
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+    <Header lang={lang} route={route} />
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <Footer lang={lang} route={route} waText={waText} />
+
+    <script>
+      import '../scripts/site.js'
+    </script>
+  </body>
+</html>

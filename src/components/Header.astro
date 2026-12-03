@@ -1,0 +1,67 @@
+---
+import { type Lang, type RouteKey, langs, url, hreflang } from '../i18n/routes'
+import { ui } from '../i18n/ui'
+
+interface Props {
+  lang: Lang
+  route: RouteKey
+}
+const { lang, route } = Astro.props
+const t = ui[lang]
+
+// /sites só existe em português; em EN/DE ele aparece na página inicial, não no menu
+const links = (
+  [
+    ['sites', t.sites],
+    ['products', t.products],
+    ['career', t.career],
+  ] as const
+)
+  .map(([key, label]) => ({ key, label, href: url(key, lang) }))
+  .filter((l) => l.href)
+
+// Troca de idioma: a mesma página no outro idioma, ou a inicial se ela não existir
+const switcher = langs.map((l) => ({
+  lang: l,
+  href: url(route, l) ?? url('home', l)!,
+  current: l === lang,
+}))
+---
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href={url('home', lang)} aria-label={t.home}>samuel<span>.molinari</span></a>
+    <nav class="nav-links" aria-label={t.navLabel}>
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={l.key === route ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+      <a class="nav-resume" href={url('resume', lang)}>{t.resume}</a>
+    </nav>
+    <div class="nav-actions">
+      <nav class="lang-switch" aria-label={t.langLabel}>
+        {
+          switcher.map((s) => (
+            <a href={s.href} hreflang={hreflang[s.lang]} lang={hreflang[s.lang]} aria-current={s.current ? 'true' : undefined}>
+              {s.lang.toUpperCase()}
+            </a>
+          ))
+        }
+      </nav>
+      <button class="theme-toggle" id="theme-btn" aria-label={t.theme}>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5"></circle>
+          <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+        </svg>
+      </button>
+      <a class="btn btn-small nav-cv" href={url('resume', lang)}>{t.resume}</a>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+</header>

@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro'
+import Cases from './Cases.astro'
+import { type Lang, url } from '../i18n/routes'
+import { home } from '../i18n/home'
+import { person, website } from '../i18n/schema'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const h = home[lang]
+const stack = ['TypeScript', 'Next.js', 'NestJS', 'React Native', 'AWS Lambda', 'ECS', 'Prisma', 'Chakra UI', 'Docker', 'GitHub Actions', 'Claude Code', 'Git worktrees', 'MCP']
+const jsonLd = [{ '@context': 'https://schema.org', ...person }, website(lang)]
+---
+
+<Base lang={lang} route="home" title={h.title} description={h.description} jsonLd={jsonLd} intro>
+  <section id="home" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="dot"></span> {h.eyebrow}</p>
+        <h1>
+          Samuel
+          <em>Molinari</em>
+        </h1>
+        <p class="lead">{h.lead}</p>
+        <div class="hero-cta">
+          <a class="btn" href="#trabalho">{h.ctaWork} <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href={h.pdf} download>{h.ctaPdf}</a>
+        </div>
+      </div>
+
+      <div class="hero-figure">
+        <div class="orbit" aria-hidden="true"></div>
+        <video autoplay loop muted playsinline aria-label={h.videoLabel}>
+          <source src="/assets/samuel-coding.webm" type="video/webm" />
+        </video>
+        <div class="shadow" aria-hidden="true"></div>
+        <span class="chip chip-a">AWS Certified</span>
+        <span class="chip chip-b">Next.js · NestJS</span>
+        <span class="chip chip-c">React Native</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="stats">
+        {
+          h.stats.map(([dt, dd]) => (
+            <div>
+              <dt>{dt}</dt>
+              <dd>{dd}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {stack.map((s) => <span>{s}</span>)}
+      {stack.map((s) => <span>{s}</span>)}
+    </div>
+  </div>
+
+  <section id="trabalho" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">{h.workEyebrow}</p>
+        <h2 set:html={h.workTitle} />
+        <p class="section-sub">{h.workSub}</p>
+      </header>
+      <Cases lang={lang} />
+    </div>
+  </section>
+
+  <section id="mais" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">{h.moreEyebrow}</p>
+        <h2 set:html={h.moreTitle} />
+      </header>
+      <div class="more">
+        {
+          h.more.map((m) => (
+            <a class="more-card reveal" href={url(m.route as 'sites', lang) ?? url('sites', 'pt')}>
+              <p class="project-kind">{m.kind}</p>
+              <h3 set:html={m.title} />
+              <p>{m.text}</p>
+              <span class="more-go">
+                {m.go} <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

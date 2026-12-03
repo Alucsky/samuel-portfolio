@@ -1,0 +1,169 @@
+---
+import Cv from '../../layouts/Cv.astro'
+---
+
+<Cv
+  lang="de"
+  title="Lebenslauf | Samuel Molinari"
+  description="Lebenslauf von Samuel Molinari, Full-Stack Software Engineer: Tog Lab, CISS, Softwaretechnik an der UTFPR und AWS Cloud Practitioner."
+  pdf="/assets/lebenslauf-samuel-molinari-de.pdf"
+  labels={{ portfolio: 'Portfolio', pdf: 'PDF herunterladen' }}
+>
+  <header>
+    <div>
+      <h1>Samuel Molinari</h1>
+      <p class="title">Software Engineer · Full Stack · TypeScript</p>
+    </div>
+    <div class="contact">
+      Paraná, Brasilien (UTC−3) · Remote<br />
+      +55 46 99925-7166<br />
+      samuelmolinari8@gmail.com<br />
+      <a href="https://www.linkedin.com/in/samuel-molinari">linkedin.com/in/samuel-molinari</a><br />
+      <a href="https://github.com/Alucsky">github.com/Alucsky</a><br />
+      <a href="https://samuelmolinari.dev/de/">samuelmolinari.dev</a>
+    </div>
+  </header>
+
+  <p>
+    Full-Stack Software Engineer mit über zwei Jahren Berufserfahrung in der Entwicklung von TypeScript-Produkten von
+    Anfang bis Ende: NestJS-APIs, Next.js-Webanwendungen, React-Native-Apps und die AWS-Infrastruktur dahinter. Aktuelle
+    Arbeit: Gesichtserkennung von den Endgeräten in eine AWS Lambda verlegt, Offline-Check-in mit idempotenter
+    Synchronisierung und LGPD-Konformität (das brasilianische Pendant zur DSGVO) für biometrische Daten. Ich nutze
+    KI-gestützte Entwicklung täglich (Claude Code, MCP), um schneller zu liefern, und behalte dabei technische
+    Entscheidungen und Code-Review-Standards selbst in der Hand. AWS Certified Cloud Practitioner.
+  </p>
+
+  <h2>Kenntnisse</h2>
+  <ul class="skills">
+    <li>TypeScript · Node.js</li>
+    <li>NestJS · Prisma · SQL</li>
+    <li>Next.js · React</li>
+    <li>React Native · Expo</li>
+    <li>AWS (Lambda, ECS, ECR, Cognito)</li>
+    <li>Docker · GitHub Actions</li>
+    <li>Jest · E2E-Tests · TDD</li>
+    <li>KI-gestützte Entwicklung (Claude Code, MCP)</li>
+    <li>Scrum · Lean Inception</li>
+  </ul>
+
+  <h2>Berufserfahrung</h2>
+
+  <ul class="job-head">
+    <li>
+      <strong>Tog Lab</strong> · Remote · Jan. 2026 – heute<br />
+      <strong>Full-Stack-Entwickler</strong>
+    </li>
+  </ul>
+  <p class="job-intro">
+    Event-Management-Plattform mit einer großen brasilianischen Genossenschaftsbank als Pilotkunden. Ich arbeite in allen
+    drei Repositories (API, Web, Mobile-App) und an der AWS-Infrastruktur, in einem Scrum-Team.
+  </p>
+  <ul>
+    <li>
+      Verantwortlich für Check-in/Check-out der Teilnehmer in API, Web und App, mit vier Eingabemethoden: NFC, QR-Code,
+      manuell und Gesichtserkennung.
+    </li>
+    <li>
+      Extraktion der Gesichts-Embeddings (Vektoren mit 512 Dimensionen) von Web- und Mobile-Clients in eine AWS Lambda im
+      Container verlegt; dadurch ~2.000 Zeilen doppelter Computer-Vision-Code und die Abhängigkeit von der Hardware des
+      Personals entfallen. Abgleich per Kosinus-Ähnlichkeit mit Quorum über mehrere Frames und bis zu 5 Gesichtern pro
+      Teilnehmer.
+    </li>
+    <li>
+      Offline-QR-Check-in in der App mit idempotenter Synchronisierung über eine auf dem Gerät erzeugte ID gebaut, sodass
+      erneutes Senden nie Duplikate erzeugt (mit E2E-Tests abgedeckt).
+    </li>
+    <li>
+      LGPD-Konformität für biometrische Daten umgesetzt: Einwilligung, Widerruf mit sofortiger Löschung der
+      Gesichtsvektoren und täglicher Aufbewahrungs-Job; hochgeladene Bilder berühren weder Festplatte noch Speicher noch
+      Logs.
+    </li>
+    <li>
+      Antwortzeit in kritischen Navigationsabläufen von 7 s auf 3 s gesenkt (−57 %) und Bildladezeit von ~7 s auf 2 s
+      (−71 %).
+    </li>
+    <li>
+      Design-System-Epic geleitet: 16 Chakra-UI-Komponenten-Recipes an Figma angeglichen und semantische Farb-Tokens
+      erstellt. Den Ablauf mit einem Claude-Code-Skill automatisiert (Jira-Ticket → Figma-Maße → Implementierung →
+      visuelle Vergleichsseite), wodurch die Arbeit eines Sprints in 16 Stunden ohne Review-Kommentare in den PRs
+      geliefert wurde.
+    </li>
+    <li>
+      Vollständige Produktmodule (API + UI) geliefert: konfigurierbare Event-Landingpage mit Live-Vorschau,
+      nachverfolgbare Links mit Google-Analytics-OAuth, Lead-Scoring und Kostenkontrolle für Events.
+    </li>
+    <li>
+      Event-Pässe für Google Wallet und Apple Wallet eingerichtet, inklusive Apple-Entwicklerzertifikaten; Deployments auf
+      ECS und Lambda über GitHub Actions.
+    </li>
+  </ul>
+
+  <ul class="job-head">
+    <li>
+      <strong>Tog Lab</strong> · Remote · Feb. 2025 – Jan. 2026<br />
+      <strong>Praktikant Softwareentwicklung</strong>
+    </li>
+  </ul>
+  <ul>
+    <li>
+      Verwaltungsprodukt für kleine und mittlere landwirtschaftliche Betriebe: React-Native/Expo-App, NestJS- und
+      Prisma-APIs, OpenWeather-Anbindung, CI/CD-Unterstützung und Veröffentlichung bei Google Play und im App Store.
+    </li>
+    <li>
+      SOLID und TDD von den ersten Lieferungen an; Mitarbeit an Product Discovery, Usability-Tests und Design-Thinking-
+      Workshops zur Definition des MVP.
+    </li>
+  </ul>
+
+  <ul class="job-head">
+    <li>
+      <strong>CISS S.A.</strong> · Vor Ort · Aug. 2024 – Dez. 2024<br />
+      <strong>Softwareentwickler (Trainee)</strong>
+    </li>
+  </ul>
+  <ul>
+    <li>
+      Embedded-Oberflächen mit C++, Qt und QML für CISSBox entwickelt, ein Kassensystem auf Raspberry Pi mit über 10.000
+      verkauften Geräten in Lateinamerika: automatische Druckererkennung, Systemtests und simulierte Steuerbelege.
+    </li>
+  </ul>
+
+  <h2>Projekte</h2>
+  <ul>
+    <li>
+      <strong>Freelance-Websites für lokale Unternehmen</strong> – Design und Code für echte Kunden (TCS Nähmaschinen,
+      Hemilly Nails, Doce Cannoli): statische Websites, mehrsprachig, auf Cloudflare Workers mit lokaler SEO.
+    </li>
+    <li>
+      <strong>Pratada</strong> (in Entwicklung) – soziale App, in der Freunde die Kalorien der Mahlzeiten schätzen, mit
+      React Native, NestJS und Next.js. <a href="https://pratada.app">pratada.app</a>
+    </li>
+    <li>
+      <strong>RPN-Rechner</strong> (in Entwicklung) – kostenloser Finanzrechner als PWA auf Portugiesisch, offline, ohne
+      Abhängigkeiten, 99 Punkte Performance in Lighthouse auf dem Handy.
+    </li>
+    <li>
+      <strong>mcp-demo-server</strong> – MCP-Server (Model Context Protocol) in TypeScript mit automatisierten Tests und
+      Schema-Validierung per Zod.
+    </li>
+    <li>
+      <strong>android-hce-nfc-tester</strong> – React-Native-App (Expo), die NFC-Tags per Host Card Emulation emuliert, um
+      NFC-Lesen ohne physische Tags zu testen.
+    </li>
+  </ul>
+
+  <h2>Ausbildung &amp; Zertifikate</h2>
+  <ul>
+    <li>
+      Bachelor Softwaretechnik – Technische Bundesuniversität Paraná (UTFPR), 2026 – 2029 (laufend).
+    </li>
+    <li>AWS Certified Cloud Practitioner (CLF-C02) – Aug. 2026.</li>
+    <li>
+      Rocketseat – Kurse zu React Native, NestJS und Next.js (2025) · Startup Weekend Dois Vizinhos von Techstars – Team
+      gegründet und bis zum finalen Pitch geleitet (2024).
+    </li>
+  </ul>
+
+  <h2>Sprachen</h2>
+  <p>Portugiesisch – Muttersprache · Englisch – Mittelstufe (B1), aktuell im Kurs.</p>
+</Cv>

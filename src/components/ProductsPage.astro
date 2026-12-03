@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from './PageHero.astro'
+import { type Lang, abs, url, htmlLang } from '../i18n/routes'
+import { products } from '../i18n/products'
+import { ui } from '../i18n/ui'
+import { breadcrumbs } from '../i18n/schema'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const p = products[lang]
+const [pratada, calc] = p.items
+const author = { '@id': 'https://samuelmolinari.dev/#samuel' }
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: p.title,
+    url: abs(url('products', lang)!),
+    inLanguage: htmlLang[lang],
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          item: {
+            '@type': 'MobileApplication',
+            name: 'Pratada',
+            url: pratada.href,
+            operatingSystem: 'Android, iOS',
+            applicationCategory: 'HealthApplication',
+            description: pratada.text,
+            author,
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          item: {
+            '@type': 'WebApplication',
+            name: 'Calculadora RPN',
+            url: calc.href,
+            operatingSystem: 'Web',
+            applicationCategory: 'FinanceApplication',
+            inLanguage: 'pt-BR',
+            isAccessibleForFree: true,
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+            description: calc.text,
+            author,
+          },
+        },
+      ],
+    },
+  },
+  breadcrumbs(lang, 'products', p.crumb, ui[lang].home),
+]
+---
+
+<Base lang={lang} route="products" title={p.title} description={p.description} jsonLd={jsonLd}>
+  <PageHero eyebrow={p.eyebrow} title={p.h1} lead={p.lead} />
+
+  <section id="produtos" class="section section-tight">
+    <div class="wrap">
+      <div class="projects projects-duo" id="projects-list">
+        {
+          p.items.map((it) => (
+            <a class="project reveal" href={it.href} target="_blank" rel="noopener">
+              <div class="shot">
+                <img src={it.img} alt={it.alt} loading="lazy" width="1200" height="750" />
+              </div>
+              <div class="project-info">
+                <p class="project-kind">
+                  <span class="wip">{p.wip}</span>
+                  {it.mark && <span class="mark">{p.firstDomain}</span>} {p.own}
+                </p>
+                <h3>
+                  {it.name} <span aria-hidden="true">↗</span>
+                </h3>
+                <p>{it.text}</p>
+                <p class="tags">
+                  {it.tags.map((t) => (
+                    <span>{t}</span>
+                  ))}
+                </p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <article class="inside reveal" aria-labelledby="inside-title">
+        <div class="inside-top">
+          <header>
+            <p class="project-kind"><span class="wip">{p.wip}</span> {p.inside.kind}</p>
+            <h2 id="inside-title" class="inside-h">{p.inside.title}</h2>
+            <p>{p.inside.text}</p>
+            <div class="inside-go">
+              <a class="btn btn-primary" href={calc.href} target="_blank" rel="noopener">{p.inside.open}</a>
+              <a class="inside-link" href={p.inside.lessonsHref} target="_blank" rel="noopener">{p.inside.lessons}</a>
+            </div>
+          </header>
+          <a class="inside-shot" href={calc.href} target="_blank" rel="noopener" aria-label={p.inside.openLabel}>
+            <img src={calc.img} alt={p.inside.shotAlt} loading="lazy" width="1200" height="750" />
+          </a>
+        </div>
+        <div class="inside-cols">
+          {
+            p.inside.cols.map((col) => (
+              <div>
+                <h3 class="inside-col-h">{col.h}</h3>
+                <ul class={col.todo ? 'todo' : undefined}>
+                  {col.items.map((it) => (
+                    <li>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="codigo-aberto" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">{p.ossEyebrow}</p>
+        <h2 set:html={p.ossTitle} />
+      </header>
+      <div class="repos">
+        {
+          p.repos.map((r) => (
+            <a class="repo reveal" href={r.href} target="_blank" rel="noopener">
+              <div>
+                <h3>{r.name}</h3>
+                <p>{r.text}</p>
+              </div>
+              <span class="repo-go">GitHub ↗</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

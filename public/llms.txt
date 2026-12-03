@@ -1,0 +1,27 @@
+# Samuel Molinari
+
+> Software Engineer Full Stack em Dois Vizinhos, Paraná, Brasil. Trabalha na Tog Lab com Next.js, NestJS, React Native e AWS, faz sites sob medida para negócios da região e mantém produtos próprios (Pratada e Calculadora RPN).
+
+O portfólio está em português, inglês e alemão. A página de criação de sites é só em português, porque atende negócios do Sudoeste do Paraná. Contato pelo WhatsApp +55 46 99925-7166 ou LinkedIn.
+
+## Português
+
+- [Início](https://samuelmolinari.dev/): perfil, trabalho em destaque na Tog Lab e atalhos
+- [Sites para negócios](https://samuelmolinari.dev/sites/): criação de sites em Dois Vizinhos, Salto do Lontra, São Jorge d'Oeste e região
+- [Produtos](https://samuelmolinari.dev/produtos/): Pratada e Calculadora RPN
+- [Carreira](https://samuelmolinari.dev/carreira/): experiência, formação e certificados
+- [Currículo](https://samuelmolinari.dev/curriculo.html): currículo completo
+
+## English
+
+- [Home](https://samuelmolinari.dev/en/): profile and featured work
+- [Products](https://samuelmolinari.dev/en/products/): Pratada and RPN Calculator
+- [Career](https://samuelmolinari.dev/en/career/): experience, education and certificates
+- [Resume](https://samuelmolinari.dev/en/resume.html): full resume
+
+## Deutsch
+
+- [Start](https://samuelmolinari.dev/de/): Profil und ausgewählte Arbeit
+- [Produkte](https://samuelmolinari.dev/de/produkte/): Pratada und RPN-Rechner
+- [Karriere](https://samuelmolinari.dev/de/karriere/): Erfahrung, Ausbildung und Zertifikate
+- [Lebenslauf](https://samuelmolinari.dev/de/lebenslauf.html): vollständiger Lebenslauf

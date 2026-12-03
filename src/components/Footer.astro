@@ -1,0 +1,26 @@
+---
+import { type Lang, type RouteKey, url } from '../i18n/routes'
+import { ui, wa } from '../i18n/ui'
+
+interface Props {
+  lang: Lang
+  route: RouteKey
+  waText?: string
+}
+const { lang, waText } = Astro.props
+const t = ui[lang]
+---
+
+<footer id="contato" class="footer">
+  <div class="wrap">
+    <p class="eyebrow">{t.footerEyebrow}</p>
+    <h2 class="footer-title" set:html={t.footerTitle} />
+    <div class="footer-links">
+      <a href={wa(waText)} target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/samuel-molinari" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Alucsky" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a href={url('resume', lang)}>{t.resume} <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="footer-note">{t.footerNote}</p>
+  </div>
+</footer>

@@ -1,0 +1,316 @@
+---
+// Página de serviço: só em português, porque quem contrata é negócio daqui.
+import Base from '../../layouts/Base.astro'
+import { SITE, abs, url } from '../../i18n/routes'
+import { wa } from '../../i18n/ui'
+import { breadcrumbs } from '../../i18n/schema'
+
+const waText = 'Oi, Samuel! Vi seu site e quero conversar sobre um site para o meu negócio.'
+const waLink = wa(waText)
+
+const title = "Criação de sites em Dois Vizinhos e região | Samuel Molinari"
+const description =
+  "Sites sob medida para negócios de Dois Vizinhos, Salto do Lontra, São Jorge d'Oeste e região: com a cara da sua marca, feitos para o celular e para aparecer no Google."
+
+const cities = [
+  'Dois Vizinhos',
+  'Salto do Lontra',
+  "São Jorge d'Oeste",
+  'Verê',
+  'Cruzeiro do Iguaçu',
+  'Boa Esperança do Iguaçu',
+  'Enéas Marques',
+  'Nova Prata do Iguaçu',
+  'Francisco Beltrão',
+  'Pato Branco',
+]
+
+const compare = [
+  {
+    topic: 'Visual',
+    template: 'O mesmo tema de outros mil sites, com a sua logo em cima.',
+    custom: 'Desenhado do zero a partir da sua marca: cores, fotos e o jeito de falar do seu negócio.',
+  },
+  {
+    topic: 'Celular',
+    template: 'Adaptado depois, quando dá tempo.',
+    custom: 'Pensado primeiro para o celular, que é de onde quase todo mundo chega.',
+  },
+  {
+    topic: 'Google',
+    template: 'Título e descrição genéricos, iguais aos do modelo.',
+    custom: 'Escrito para o que as pessoas buscam na sua cidade, com endereço, horário e telefone num formato que o Google entende.',
+  },
+  {
+    topic: 'Detalhe',
+    template: 'Blocos padrão: banner, texto, galeria.',
+    custom: 'Algo que só o seu negócio tem. No site da TCS, dá para ver se a oficina está aberta agora.',
+  },
+  {
+    topic: 'Velocidade',
+    template: 'Carrega um monte de código do construtor que você nem usa.',
+    custom: 'Leve, sem excesso: abre rápido até no 4G.',
+  },
+]
+
+const work = [
+  {
+    href: 'https://tcs-maquinas-de-costura.samuelmolinari8.workers.dev',
+    img: '/assets/projects/tcs.webp',
+    alt: 'Página inicial do site da TCS Máquinas de Costura',
+    kind: 'Cliente real · Dois Vizinhos, PR',
+    name: 'TCS Máquinas de Costura',
+    text: 'Oficina de conserto e venda de máquinas de costura. Mostra se está aberto agora e leva direto ao orçamento pelo WhatsApp.',
+    tags: ['SEO local', 'Horário ao vivo', 'Português e inglês'],
+  },
+  {
+    href: 'https://hemilly-nails.samuelmolinari8.workers.dev',
+    img: '/assets/projects/hemilly.webp',
+    alt: 'Página inicial do site da Hemilly Nails',
+    kind: 'Cliente real · Joinville, SC',
+    name: 'Hemilly Nails',
+    text: 'Nail designer. Uma cabine de LED interativa mostra os trabalhos, a cliente monta a própria unha e agenda pelo WhatsApp.',
+    tags: ['Interativo', 'Agendamento'],
+  },
+  {
+    href: 'https://doce-cannoli-staging.vercel.app',
+    img: '/assets/projects/cannoli.webp',
+    alt: 'Página inicial do site da Doce Cannoli',
+    kind: 'Cliente real · Joinville, SC',
+    name: 'Doce Cannoli',
+    text: 'Cannoli siciliano feito à mão. Uma página por sabor, com tipografia grande e pedido pelo WhatsApp.',
+    tags: ['Animação', 'Página por sabor'],
+  },
+  {
+    href: 'https://paroquia-santo-antonio-web.vercel.app',
+    img: '/assets/projects/paroquia.webp',
+    alt: 'Página inicial do site da Paróquia Santo Antônio de Pádua',
+    kind: 'Proposta independente · Dois Vizinhos, PR',
+    name: 'Paróquia Santo Antônio de Pádua',
+    text: 'Proposta de site novo para a paróquia, que vou apresentar à administração. Em português, inglês e espanhol.',
+    tags: ['Três idiomas', 'Código aberto'],
+  },
+]
+
+const steps = [
+  ['Conversa', 'Você me conta do negócio, de quem é o seu cliente e do que ele precisa achar no site.'],
+  ['Pesquisa', 'Olho a sua marca, as suas fotos, o seu Instagram e o que os bons sites do seu ramo fazem.'],
+  ['Prévia', 'Mostro caminhos diferentes de visual, já funcionando no celular, e você escolhe o que tem a sua cara.'],
+  ['Ajustes', 'A gente refina junto até ficar do jeito certo, sempre conferindo na tela do celular.'],
+  ['No ar', 'Publico no seu domínio .com.br e deixo o site pronto para o Google encontrar.'],
+]
+
+const includes = [
+  ['Feito para o celular', 'Testado em tela pequena antes de qualquer coisa, com o botão de contato sempre à mão.'],
+  ['WhatsApp em um toque', 'O cliente toca no botão e já cai na sua conversa, com a mensagem começada.'],
+  ['Pronto para o Google', 'Search Console, mapa do site e os dados do negócio num formato que o Google lê.'],
+  ['Rápido de abrir', 'Imagens leves e nada sobrando. Site lento perde cliente antes de carregar.'],
+  ['Domínio no seu nome', 'O endereço .com.br é registrado no seu CPF ou CNPJ. O endereço é seu.'],
+  ['Sem rastrear ninguém', 'Sem formulário coletando dado e sem cookie de propaganda: menos dor de cabeça com a LGPD.'],
+]
+
+const faq = [
+  [
+    'Preciso ter logo e fotos prontas?',
+    'Não precisa ter tudo pronto. A gente olha junto o que você já tem, como Instagram, Google Maps e fotos do celular, e decide o que falta.',
+  ],
+  ['O site fica no nome de quem?', 'O domínio .com.br é registrado no seu CPF ou CNPJ, então o endereço do site é seu.'],
+  [
+    'Você atende fora de Dois Vizinhos?',
+    'Sim. Na região dá para conversar pessoalmente, e para outras cidades tudo funciona por WhatsApp e chamada de vídeo. Dois dos sites desta página são de Joinville (SC).',
+  ],
+  [
+    'Quanto custa?',
+    'Depende do tamanho do site e do que ele precisa fazer. Me chama no WhatsApp, eu entendo o seu negócio e te passo o valor.',
+  ],
+]
+
+const pageUrl = abs(url('sites', 'pt')!)
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${pageUrl}#servico`,
+    name: 'Samuel Molinari · Criação de sites',
+    description,
+    url: pageUrl,
+    image: `${SITE}/assets/og.png`,
+    telephone: '+5546999257166',
+    address: { '@type': 'PostalAddress', addressLocality: 'Dois Vizinhos', addressRegion: 'PR', addressCountry: 'BR' },
+    areaServed: cities.map((name) => ({ '@type': 'City', name: `${name}, PR` })),
+    founder: { '@id': `${SITE}/#samuel` },
+    knowsLanguage: ['pt-BR', 'en'],
+    serviceType: 'Criação de sites',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  breadcrumbs('pt', 'sites', 'Sites', 'Início'),
+]
+---
+
+<Base lang="pt" route="sites" title={title} description={description} jsonLd={jsonLd} waText={waText}>
+  <section class="page-hero sites-hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot"></span> Sites para negócios · Dois Vizinhos e região</p>
+      <h1>Sites com a <em>cara</em> da sua marca</h1>
+      <p class="lead">
+        Nada de modelo pronto nem site montado por automação. Desenho cada site do zero a partir da sua marca, das suas
+        fotos e do jeito que o seu cliente procura você, e faço o código também.
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href={waLink} target="_blank" rel="noopener">Conversar no WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="#feitos">Ver sites que eu fiz <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="diferenca" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">01 · Por que sob medida</p>
+        <h2>Não é <em>modelo pronto</em></h2>
+        <p class="section-sub">
+          Dá para montar um site em minutos num construtor automático ou com IA. Ele funciona, mas fica igual ao de mil
+          outros negócios. Aqui a ideia é o contrário.
+        </p>
+      </header>
+      <div class="compare" role="table" aria-label="Modelo pronto comparado com site sob medida">
+        <div class="compare-head" role="row">
+          <span role="columnheader"></span>
+          <span role="columnheader">Modelo pronto</span>
+          <span role="columnheader">Sob medida</span>
+        </div>
+        {
+          compare.map((c) => (
+            <div class="compare-row reveal" role="row">
+              <span class="compare-topic" role="rowheader">{c.topic}</span>
+              <p class="compare-tpl" role="cell">
+                <span class="compare-tag">Modelo pronto</span>
+                {c.template}
+              </p>
+              <p class="compare-own" role="cell">
+                <span class="compare-tag">Sob medida</span>
+                {c.custom}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="feitos" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">02 · Sites que eu fiz</p>
+        <h2>Negócios <em>reais</em></h2>
+        <p class="section-sub">Cada um com um detalhe que só aquele negócio tem.</p>
+      </header>
+      <div class="projects projects-duo">
+        {
+          work.map((w) => (
+            <a class="project reveal" href={w.href} target="_blank" rel="noopener">
+              <div class="shot">
+                <img src={w.img} alt={w.alt} loading="lazy" width="1200" height="750" />
+              </div>
+              <div class="project-info">
+                <p class="project-kind">{w.kind}</p>
+                <h3>
+                  {w.name} <span aria-hidden="true">↗</span>
+                </h3>
+                <p>{w.text}</p>
+                <p class="tags">
+                  {w.tags.map((t) => (
+                    <span>{t}</span>
+                  ))}
+                </p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="como" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">03 · Como funciona</p>
+        <h2>Do papo ao <em>site no ar</em></h2>
+      </header>
+      <ol class="steps">
+        {
+          steps.map(([h, t], i) => (
+            <li class="reveal">
+              <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{h}</h3>
+              <p>{t}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="inclui" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">04 · O que vem junto</p>
+        <h2>Em todo site <em>que eu faço</em></h2>
+      </header>
+      <ul class="includes">
+        {
+          includes.map(([h, t]) => (
+            <li class="reveal">
+              <h3>{h}</h3>
+              <p>{t}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="onde" class="section">
+    <div class="wrap where">
+      <header class="section-head">
+        <p class="eyebrow">05 · Onde eu atendo</p>
+        <h2>Dois Vizinhos e <em>região</em></h2>
+        <p class="section-sub">
+          Moro em Dois Vizinhos e atendo pessoalmente as cidades daqui do Sudoeste do Paraná. Para o resto do Brasil, tudo
+          funciona por WhatsApp e chamada de vídeo.
+        </p>
+      </header>
+      <ul class="cities" aria-label="Cidades atendidas pessoalmente">
+        {cities.map((c) => <li>{c}</li>)}
+        <li class="cities-more">e o resto do Brasil, online</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="perguntas" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">06 · Perguntas</p>
+        <h2>Antes de <em>chamar</em></h2>
+      </header>
+      <div class="faq">
+        {
+          faq.map(([q, a]) => (
+            <details class="reveal">
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))
+        }
+      </div>
+      <div class="sites-cta reveal">
+        <p>Bora fazer o site do seu negócio?</p>
+        <a class="btn" href={waLink} target="_blank" rel="noopener">Conversar no WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

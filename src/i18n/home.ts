@@ -1,0 +1,358 @@
+import type { Lang } from './routes'
+
+// Textos da página inicial. Os textos com <strong>/<em> entram com set:html.
+export const home = {
+  pt: {
+    title: 'Samuel Molinari | Software Engineer · Full Stack',
+    description:
+      'Software Engineer · Full Stack em Dois Vizinhos, PR. Do app mobile à infraestrutura na AWS: reconhecimento facial, operação offline e produtos web com Next.js, NestJS e React Native.',
+    eyebrow: 'Software Engineer · Full Stack · Dois Vizinhos, PR',
+    lead: 'Construo produtos de ponta a ponta, do app mobile à infraestrutura na AWS. Hoje cuido do check-in por reconhecimento facial, NFC e QR Code de uma plataforma de eventos usada por uma grande cooperativa de crédito.',
+    ctaWork: 'Ver o que eu fiz',
+    ctaPdf: 'Baixar currículo (PDF)',
+    pdf: '/assets/curriculo-samuel-molinari.pdf',
+    videoLabel: 'Ilustração animada do Samuel programando',
+    stats: [
+      ['Programando desde', '2023'],
+      ['Frentes do produto', 'API · Web · App'],
+      ['Navegação mais rápida', '57%'],
+      ['Carregamento de imagens', '71% menor'],
+    ],
+    workEyebrow: '01 · Trabalho em destaque',
+    workTitle: 'O que eu resolvi <em>de verdade</em>',
+    workSub:
+      'Entregas na plataforma de gestão de eventos da Tog Lab. O cliente e o código são privados, então aqui vai o problema, a decisão e o resultado.',
+    moreEyebrow: '02 · Mais de mim',
+    moreTitle: 'O que mais eu <em>faço</em>',
+    more: [
+      {
+        route: 'sites',
+        kind: 'Para negócios',
+        title: 'Sites com a <em>cara</em> da sua marca',
+        text: 'Sites sob medida para negócios de Dois Vizinhos e região, pensados primeiro para o celular e para aparecer no Google.',
+        go: 'Ver como eu trabalho',
+      },
+      {
+        route: 'products',
+        kind: 'Projetos próprios',
+        title: 'Produtos <em>meus</em>',
+        text: 'O Pratada, app em que amigos chutam as calorias do prato, e a Calculadora RPN, que nasceu de uma dor minha nas aulas.',
+        go: 'Ver os produtos',
+      },
+      {
+        route: 'career',
+        kind: 'Experiência',
+        title: 'Onde eu <em>trabalhei</em>',
+        text: 'Tog Lab, CISS, Engenharia de Software na UTFPR e a certificação AWS.',
+        go: 'Ver a carreira',
+      },
+    ],
+  },
+  en: {
+    title: 'Samuel Molinari | Software Engineer · Full Stack',
+    description:
+      'Full Stack Software Engineer based in Paraná, Brazil. From mobile apps to AWS infrastructure: facial recognition, offline-first check-in and web products with Next.js, NestJS and React Native.',
+    eyebrow: 'Software Engineer · Full Stack · Paraná, Brazil',
+    lead: 'I build products end to end, from the mobile app to the AWS infrastructure. Today I own facial recognition, NFC and QR code check-in on an event platform used by a large Brazilian credit cooperative.',
+    ctaWork: 'See my work',
+    ctaPdf: 'Download resume (PDF)',
+    pdf: '/assets/resume-samuel-molinari-en.pdf',
+    videoLabel: 'Animated illustration of Samuel coding',
+    stats: [
+      ['Coding since', '2023'],
+      ['Product fronts', 'API · Web · App'],
+      ['Faster navigation', '57%'],
+      ['Image loading', '71% faster'],
+    ],
+    workEyebrow: '01 · Featured work',
+    workTitle: 'What I <em>actually</em> solved',
+    workSub:
+      "Work on Tog Lab's event management platform. The client and the code are private, so here are the problem, the decision and the result.",
+    moreEyebrow: '02 · More about me',
+    moreTitle: 'What else I <em>do</em>',
+    more: [
+      {
+        route: 'sites',
+        kind: 'Freelance · page in Portuguese',
+        title: 'Websites for <em>local</em> businesses',
+        text: 'Custom websites for small businesses in southwest Paraná, Brazil, built mobile-first and for local search.',
+        go: 'See the page',
+      },
+      {
+        route: 'products',
+        kind: 'Side projects',
+        title: 'My own <em>products</em>',
+        text: 'Pratada, an app where friends guess the calories on your plate, and RPN Calculator, born from a problem I had in class.',
+        go: 'See the products',
+      },
+      {
+        route: 'career',
+        kind: 'Experience',
+        title: 'Where I <em>worked</em>',
+        text: 'Tog Lab, CISS, a Software Engineering degree at UTFPR and the AWS certification.',
+        go: 'See my career',
+      },
+    ],
+  },
+  de: {
+    title: 'Samuel Molinari | Software Engineer · Full Stack',
+    description:
+      'Full-Stack Software Engineer aus Paraná, Brasilien. Von der Mobile-App bis zur AWS-Infrastruktur: Gesichtserkennung, Offline-Check-in und Webprodukte mit Next.js, NestJS und React Native.',
+    eyebrow: 'Software Engineer · Full Stack · Paraná, Brasilien',
+    lead: 'Ich entwickle Produkte von Anfang bis Ende, von der Mobile-App bis zur AWS-Infrastruktur. Aktuell verantworte ich den Check-in per Gesichtserkennung, NFC und QR-Code einer Event-Plattform, die eine große brasilianische Genossenschaftsbank nutzt.',
+    ctaWork: 'Meine Arbeit ansehen',
+    ctaPdf: 'Lebenslauf herunterladen (PDF)',
+    pdf: '/assets/lebenslauf-samuel-molinari-de.pdf',
+    videoLabel: 'Animierte Illustration von Samuel beim Programmieren',
+    stats: [
+      ['Programmiere seit', '2023'],
+      ['Produktbereiche', 'API · Web · App'],
+      ['Schnellere Navigation', '57 %'],
+      ['Bilder laden', '71 % schneller'],
+    ],
+    workEyebrow: '01 · Ausgewählte Arbeit',
+    workTitle: 'Was ich <em>wirklich</em> gelöst habe',
+    workSub:
+      'Arbeit an der Event-Management-Plattform von Tog Lab. Kunde und Code sind vertraulich, deshalb zeige ich hier Problem, Entscheidung und Ergebnis.',
+    moreEyebrow: '02 · Mehr über mich',
+    moreTitle: 'Was ich noch <em>mache</em>',
+    more: [
+      {
+        route: 'sites',
+        kind: 'Freelance · Seite auf Portugiesisch',
+        title: 'Websites für <em>lokale</em> Unternehmen',
+        text: 'Individuelle Websites für kleine Unternehmen im Südwesten von Paraná, Brasilien: mobil zuerst und für die lokale Suche gebaut.',
+        go: 'Zur Seite',
+      },
+      {
+        route: 'products',
+        kind: 'Eigene Projekte',
+        title: 'Eigene <em>Produkte</em>',
+        text: 'Pratada, eine App, in der Freunde die Kalorien deines Tellers schätzen, und der RPN-Rechner, entstanden aus einem Problem im Unterricht.',
+        go: 'Zu den Produkten',
+      },
+      {
+        route: 'career',
+        kind: 'Erfahrung',
+        title: 'Wo ich <em>gearbeitet</em> habe',
+        text: 'Tog Lab, CISS, Studium der Softwaretechnik an der UTFPR und die AWS-Zertifizierung.',
+        go: 'Zum Werdegang',
+      },
+    ],
+  },
+} satisfies Record<Lang, unknown>
+
+// Casos em destaque + rótulos dos diagramas
+export const cases = {
+  pt: [
+    {
+      label: 'Facial na AWS',
+      title: 'Reconhecimento facial fora do aparelho, dentro da AWS',
+      text: 'O rosto era processado no celular e no navegador de quem operava o evento: modelos pesados baixados em cada aparelho e desempenho que dependia do hardware. Movi a extração do embedding facial para o backend, em uma <strong>AWS Lambda em container</strong>, e os cinco endpoints passaram a receber as imagens e decidir sozinhos.',
+      facts: [
+        ['~2.000', 'linhas de visão computacional removidas de web e mobile'],
+        ['512', 'posições por vetor, comparadas por similaridade de cosseno'],
+        ['5', 'rostos por participante, com quórum entre frames'],
+      ],
+      tags: ['AWS Lambda', 'ECR', 'NestJS', 'MediaPipe', 'React Native'],
+    },
+    {
+      label: 'Offline-first',
+      title: 'Check-in que funciona sem internet',
+      text: 'Portaria de evento nem sempre tem sinal. O app registra o check-in por QR Code offline e sincroniza depois. Para o reenvio nunca duplicar ninguém, cada registro leva um identificador gerado no dispositivo e a API responde de forma <strong>idempotente</strong>, validado com testes e2e e em testes com pessoas usando o app. O mesmo QR Code também vai para o <strong>Apple Wallet e o Google Wallet</strong>, com a infraestrutura de passes e certificados que configurei.',
+      facts: [
+        ['0', 'duplicados em reenvio do mesmo registro'],
+        ['4', 'métodos de entrada: NFC, QR Code, facial e manual'],
+      ],
+      tags: ['React Native', 'Expo', 'NestJS', 'Prisma', 'Testes e2e'],
+    },
+    {
+      label: 'LGPD',
+      title: 'Biometria tratada como dado sensível',
+      text: 'Rosto é dado pessoal sensível na LGPD. Implementei o consentimento do participante, a revogação com exclusão imediata dos vetores faciais e um job diário que apaga o que passou do prazo de retenção. As imagens enviadas não tocam disco, armazenamento nem log.',
+      facts: [],
+      tags: ['LGPD', 'NestJS', 'Jobs agendados', 'Cognito'],
+    },
+    {
+      label: 'Skill de Design System',
+      title: 'Uma sprint de Design System entregue em 16 horas',
+      text: 'Conduzi o épico que alinhou os componentes do Chakra UI ao Figma e criei os tokens semânticos de cores do tema. Em vez de fazer no olho, escrevi uma <strong>skill no Claude Code</strong> que cuida do fluxo inteiro: lê o card no Jira, busca o componente no Figma e extrai cada medida, aponta espaçamentos e tamanhos fora do padrão, monta a mensagem de dúvidas para o designer, implementa o componente e abre uma página que o compara com o Figma, propriedade por propriedade. No dia a dia, também automatizei o lançamento de horas no Jira e os resumos diários do time, e trabalho com <strong>git worktrees</strong>, tocando várias frentes em paralelo sem perder o padrão do código.',
+      facts: [
+        ['16 h', 'para o trabalho de uma sprint, feito por uma pessoa'],
+        ['16', 'componentes padronizados contra o Figma'],
+        ['0', 'comentários de revisão nos PRs'],
+      ],
+      tags: ['Claude Code', 'Figma', 'Jira', 'Chakra UI', 'Next.js'],
+    },
+    {
+      label: 'Captação e Analytics',
+      title: 'Captação medida do clique à inscrição',
+      text: 'Construí a landing page configurável do evento, com pré-visualização em tempo real, e a inscrição direto por ela. Para saber de onde vem cada inscrito, integrei o <strong>Google Analytics por OAuth</strong> em cada workspace, criei links rastreáveis por canal e montei as métricas de captação, que cruzam acessos e inscrições link a link.',
+      facts: [
+        ['OAuth', 'do Google Analytics por workspace'],
+        ['1 link', 'rastreável por canal de divulgação'],
+      ],
+      tags: ['Google Analytics', 'OAuth', 'Next.js', 'NestJS', 'Prisma'],
+    },
+  ],
+  en: [
+    {
+      label: 'Facial on AWS',
+      title: 'Facial recognition moved off the device and into AWS',
+      text: "Faces were processed on the event operator's phone and browser: heavy models downloaded on every device and performance that depended on the hardware. I moved facial embedding extraction to the backend, in a <strong>containerized AWS Lambda</strong>, and the five endpoints now receive the images and decide on their own.",
+      facts: [
+        ['~2,000', 'lines of computer vision removed from web and mobile'],
+        ['512', 'dimensions per vector, compared by cosine similarity'],
+        ['5', 'faces per participant, with a quorum across frames'],
+      ],
+      tags: ['AWS Lambda', 'ECR', 'NestJS', 'MediaPipe', 'React Native'],
+    },
+    {
+      label: 'Offline-first',
+      title: 'Check-in that works without internet',
+      text: "Event entrances don't always have signal. The app records QR code check-ins offline and syncs later. So that a retry never duplicates anyone, each record carries a device-generated ID and the API responds <strong>idempotently</strong>, validated with e2e tests and with real people using the app. The same QR code also goes to <strong>Apple Wallet and Google Wallet</strong>, using the pass and certificate infrastructure I set up.",
+      facts: [
+        ['0', 'duplicates when the same record is resent'],
+        ['4', 'input methods: NFC, QR code, face and manual'],
+      ],
+      tags: ['React Native', 'Expo', 'NestJS', 'Prisma', 'e2e tests'],
+    },
+    {
+      label: 'LGPD',
+      title: 'Biometrics treated as sensitive data',
+      text: "A face is sensitive personal data under LGPD, Brazil's GDPR. I implemented participant consent, revocation with immediate deletion of face vectors and a daily job that erases whatever has passed the retention period. Uploaded images never touch disk, storage or logs.",
+      facts: [],
+      tags: ['LGPD', 'NestJS', 'Scheduled jobs', 'Cognito'],
+    },
+    {
+      label: 'Design System skill',
+      title: 'A Design System sprint delivered in 16 hours',
+      text: 'I led the epic that aligned the Chakra UI components with Figma and created the semantic color tokens of the theme. Instead of eyeballing it, I wrote a <strong>Claude Code skill</strong> that runs the whole flow: it reads the Jira card, finds the component in Figma and extracts every measurement, flags spacing and sizes that break the standard, drafts the questions for the designer, implements the component and opens a page that compares it with Figma, property by property. Day to day, I also automated time logging in Jira and the team\'s daily summaries, and I work with <strong>git worktrees</strong>, running several fronts in parallel without losing code standards.',
+      facts: [
+        ['16 h', "for a sprint's worth of work, by one person"],
+        ['16', 'components standardized against Figma'],
+        ['0', 'review comments on the PRs'],
+      ],
+      tags: ['Claude Code', 'Figma', 'Jira', 'Chakra UI', 'Next.js'],
+    },
+    {
+      label: 'Acquisition & Analytics',
+      title: 'Sign-ups measured from click to registration',
+      text: 'I built the configurable event landing page, with live preview, and registration straight from it. To know where each attendee comes from, I integrated <strong>Google Analytics via OAuth</strong> in each workspace, created trackable links per channel and built the acquisition metrics, which match visits and sign-ups link by link.',
+      facts: [
+        ['OAuth', 'Google Analytics per workspace'],
+        ['1 link', 'trackable link per channel'],
+      ],
+      tags: ['Google Analytics', 'OAuth', 'Next.js', 'NestJS', 'Prisma'],
+    },
+  ],
+  de: [
+    {
+      label: 'Gesicht auf AWS',
+      title: 'Gesichtserkennung vom Gerät in die AWS verlegt',
+      text: 'Gesichter wurden auf Handy und Browser der Einlasskräfte verarbeitet: schwere Modelle auf jedem Gerät und eine Leistung, die von der Hardware abhing. Ich habe die Extraktion des Gesichts-Embeddings ins Backend verlegt, in eine <strong>AWS Lambda im Container</strong>. Die fünf Endpunkte empfangen jetzt die Bilder und entscheiden selbst.',
+      facts: [
+        ['~2.000', 'Zeilen Computer-Vision-Code aus Web und Mobile entfernt'],
+        ['512', 'Dimensionen pro Vektor, verglichen per Kosinus-Ähnlichkeit'],
+        ['5', 'Gesichter pro Teilnehmer, mit Quorum über mehrere Frames'],
+      ],
+      tags: ['AWS Lambda', 'ECR', 'NestJS', 'MediaPipe', 'React Native'],
+    },
+    {
+      label: 'Offline-first',
+      title: 'Check-in, der ohne Internet funktioniert',
+      text: 'Am Eingang eines Events gibt es nicht immer Empfang. Die App speichert QR-Code-Check-ins offline und synchronisiert später. Damit ein erneutes Senden niemanden doppelt anlegt, trägt jeder Eintrag eine auf dem Gerät erzeugte ID, und die API antwortet <strong>idempotent</strong>, geprüft mit E2E-Tests und mit echten Nutzern der App. Derselbe QR-Code landet auch in <strong>Apple Wallet und Google Wallet</strong>, über die Pass- und Zertifikats-Infrastruktur, die ich eingerichtet habe.',
+      facts: [
+        ['0', 'Duplikate beim erneuten Senden desselben Eintrags'],
+        ['4', 'Eingabemethoden: NFC, QR-Code, Gesicht und manuell'],
+      ],
+      tags: ['React Native', 'Expo', 'NestJS', 'Prisma', 'E2E-Tests'],
+    },
+    {
+      label: 'LGPD',
+      title: 'Biometrie als sensible Daten behandelt',
+      text: 'Ein Gesicht ist nach der LGPD, dem brasilianischen Pendant zur DSGVO, ein sensibles personenbezogenes Datum. Ich habe die Einwilligung der Teilnehmer umgesetzt, den Widerruf mit sofortiger Löschung der Gesichtsvektoren und einen täglichen Job, der alles nach Ablauf der Aufbewahrungsfrist löscht. Hochgeladene Bilder berühren weder Festplatte noch Speicher noch Logs.',
+      facts: [],
+      tags: ['LGPD', 'NestJS', 'Geplante Jobs', 'Cognito'],
+    },
+    {
+      label: 'Design-System-Skill',
+      title: 'Ein Design-System-Sprint in 16 Stunden',
+      text: 'Ich habe das Epic geleitet, das die Chakra-UI-Komponenten an Figma angeglichen hat, und die semantischen Farb-Tokens des Themes erstellt. Statt nach Augenmaß zu arbeiten, habe ich einen <strong>Claude-Code-Skill</strong> geschrieben, der den ganzen Ablauf übernimmt: Er liest das Jira-Ticket, holt die Komponente aus Figma mit allen Maßen, markiert Abstände und Größen außerhalb des Standards, formuliert die Fragen an den Designer, implementiert die Komponente und öffnet eine Seite, die sie Eigenschaft für Eigenschaft mit Figma vergleicht. Im Alltag habe ich auch die Zeiterfassung in Jira und die täglichen Team-Zusammenfassungen automatisiert und arbeite mit <strong>Git Worktrees</strong> an mehreren Themen parallel, ohne den Code-Standard zu verlieren.',
+      facts: [
+        ['16 h', 'für die Arbeit eines Sprints, von einer Person'],
+        ['16', 'Komponenten gegen Figma standardisiert'],
+        ['0', 'Review-Kommentare in den PRs'],
+      ],
+      tags: ['Claude Code', 'Figma', 'Jira', 'Chakra UI', 'Next.js'],
+    },
+    {
+      label: 'Akquise & Analytics',
+      title: 'Anmeldungen vom Klick bis zur Registrierung gemessen',
+      text: 'Ich habe die konfigurierbare Landingpage des Events mit Live-Vorschau gebaut und die Anmeldung direkt darüber. Um zu wissen, woher jede Anmeldung kommt, habe ich <strong>Google Analytics per OAuth</strong> in jedem Workspace angebunden, nachverfolgbare Links pro Kanal erstellt und die Akquise-Kennzahlen aufgebaut, die Besuche und Anmeldungen Link für Link abgleichen.',
+      facts: [
+        ['OAuth', 'Google Analytics pro Workspace'],
+        ['1 Link', 'nachverfolgbar pro Kanal'],
+      ],
+      tags: ['Google Analytics', 'OAuth', 'Next.js', 'NestJS', 'Prisma'],
+    },
+  ],
+} satisfies Record<Lang, unknown>
+
+// Rótulos dentro dos diagramas (curtos, cabem nas caixas)
+export const diagram = {
+  pt: {
+    a1: 'Fluxo: frames da câmera vão para uma AWS Lambda, que gera um vetor de 512 posições comparado por similaridade de cosseno até confirmar o check-in',
+    frames: '3–5 frames', noDisk: 'JPEG · sem disco', emb1: 'embedding', emb2: 'facial', ecr: 'container · ECR',
+    vec: 'vetor 512-d', cos: 'cosseno · quórum', checkin: '✓ check-in',
+    facialFoot: 'até 5 rostos por participante · ~2.000 linhas a menos no cliente',
+    a2: 'Fluxo: o app guarda check-ins sem conexão numa fila e sincroniza com a API; reenviar o mesmo identificador não cria registro duplicado',
+    offline: 'offline', queue: 'fila local', idem: 'idempotente', byId: 'por clientId', oneRec: '1 registro',
+    sameId: 'mesmo clientId', resend: 'reenvio → 0 duplicados',
+    a3: 'Linha do tempo do dado biométrico: consentimento, vetor guardado, revogação ou prazo de retenção e exclusão; imagens nunca tocam disco, armazenamento ou log',
+    disk: 'disco', nowhere: 'a imagem do rosto não fica em lugar nenhum', consent: 'consentimento', stored: 'vetor guardado',
+    revoke: 'revogação', del: 'exclusão', job: 'job diário', jobSub: 'apaga vetores fora do prazo',
+    a4: 'Pipeline da skill no Claude Code: card do Jira, medidas do Figma, dúvidas para o designer, código do componente e página de comparação com o Figma',
+    jira: 'card Jira', figma: 'medidas Figma', ask: 'dúvidas → design', comp: 'componente', diff: 'diff vs Figma',
+    sprint: '1 sprint · 1 pessoa', zero: '0 comentários de revisão',
+    a5: 'Fluxo de captação: links rastreáveis por canal levam à landing page do evento, o Google Analytics conectado por OAuth coleta os acessos e o painel cruza acessos e inscrições por link',
+    signup: 'inscrever-se', perWs: 'por workspace', visits: 'acessos · canais', metrics: 'MÉTRICAS DE CAPTAÇÃO',
+    funnel: 'acessos → inscrições',
+  },
+  en: {
+    a1: 'Flow: camera frames go to an AWS Lambda, which produces a 512-dimension vector compared by cosine similarity until the check-in is confirmed',
+    frames: '3–5 frames', noDisk: 'JPEG · no disk', emb1: 'face', emb2: 'embedding', ecr: 'container · ECR',
+    vec: '512-d vector', cos: 'cosine · quorum', checkin: '✓ check-in',
+    facialFoot: 'up to 5 faces per participant · ~2,000 fewer lines on the client',
+    a2: 'Flow: the app keeps offline check-ins in a queue and syncs with the API; resending the same ID never creates a duplicate',
+    offline: 'offline', queue: 'local queue', idem: 'idempotent', byId: 'by clientId', oneRec: '1 record',
+    sameId: 'same clientId', resend: 'resend → 0 duplicates',
+    a3: 'Biometric data timeline: consent, stored vector, revocation or retention period, and deletion; images never touch disk, storage or logs',
+    disk: 'disk', nowhere: 'the face image is never kept anywhere', consent: 'consent', stored: 'vector stored',
+    revoke: 'revocation', del: 'deletion', job: 'daily job', jobSub: 'erases expired vectors',
+    a4: 'Claude Code skill pipeline: Jira card, Figma measurements, questions for the designer, component code and a comparison page against Figma',
+    jira: 'Jira card', figma: 'Figma specs', ask: 'questions → design', comp: 'component', diff: 'diff vs Figma',
+    sprint: '1 sprint · 1 person', zero: '0 review comments',
+    a5: 'Acquisition flow: trackable links per channel lead to the event landing page, Google Analytics connected via OAuth collects visits and the dashboard matches visits and sign-ups per link',
+    signup: 'sign up', perWs: 'per workspace', visits: 'visits · channels', metrics: 'ACQUISITION METRICS',
+    funnel: 'visits → sign-ups',
+  },
+  de: {
+    a1: 'Ablauf: Kamerabilder gehen an eine AWS Lambda, die einen Vektor mit 512 Dimensionen erzeugt, der per Kosinus-Ähnlichkeit verglichen wird, bis der Check-in bestätigt ist',
+    frames: '3–5 Frames', noDisk: 'JPEG · ohne Disk', emb1: 'Gesichts-', emb2: 'Embedding', ecr: 'Container · ECR',
+    vec: '512-d-Vektor', cos: 'Kosinus · Quorum', checkin: '✓ Check-in',
+    facialFoot: 'bis zu 5 Gesichter pro Person · ~2.000 Zeilen weniger im Client',
+    a2: 'Ablauf: Die App hält Offline-Check-ins in einer Warteschlange und synchronisiert mit der API; dieselbe ID erneut zu senden erzeugt nie ein Duplikat',
+    offline: 'offline', queue: 'lokale Queue', idem: 'idempotent', byId: 'per clientId', oneRec: '1 Eintrag',
+    sameId: 'gleiche clientId', resend: 'erneut → 0 Duplikate',
+    a3: 'Zeitleiste biometrischer Daten: Einwilligung, gespeicherter Vektor, Widerruf oder Frist und Löschung; Bilder berühren nie Disk, Speicher oder Logs',
+    disk: 'Disk', nowhere: 'das Gesichtsbild wird nirgends gespeichert', consent: 'Einwilligung', stored: 'Vektor gespeichert',
+    revoke: 'Widerruf', del: 'Löschung', job: 'täglicher Job', jobSub: 'löscht abgelaufene Vektoren',
+    a4: 'Ablauf des Claude-Code-Skills: Jira-Ticket, Figma-Maße, Fragen an das Design, Komponenten-Code und eine Vergleichsseite mit Figma',
+    jira: 'Jira-Ticket', figma: 'Figma-Maße', ask: 'Fragen → Design', comp: 'Komponente', diff: 'Diff vs. Figma',
+    sprint: '1 Sprint · 1 Person', zero: '0 Review-Kommentare',
+    a5: 'Akquise-Ablauf: nachverfolgbare Links pro Kanal führen zur Landingpage, das per OAuth verbundene Google Analytics erfasst die Besuche und das Dashboard gleicht Besuche und Anmeldungen pro Link ab',
+    signup: 'anmelden', perWs: 'pro Workspace', visits: 'Besuche · Kanäle', metrics: 'AKQUISE-KENNZAHLEN',
+    funnel: 'Besuche → Anmeldungen',
+  },
+} satisfies Record<Lang, Record<string, string>>
