@@ -91,37 +91,6 @@ const jsonLd = [
           ))
         }
       </div>
-
-      <article class="inside reveal" aria-labelledby="inside-title">
-        <div class="inside-top">
-          <header>
-            <p class="project-kind"><span class="wip">{p.wip}</span> {p.inside.kind}</p>
-            <h2 id="inside-title" class="inside-h">{p.inside.title}</h2>
-            <p>{p.inside.text}</p>
-            <div class="inside-go">
-              <a class="btn btn-primary" href={calc.href} target="_blank" rel="noopener">{p.inside.open}</a>
-              <a class="inside-link" href={p.inside.lessonsHref} target="_blank" rel="noopener">{p.inside.lessons}</a>
-            </div>
-          </header>
-          <a class="inside-shot" href={calc.href} target="_blank" rel="noopener" aria-label={p.inside.openLabel}>
-            <img src={calc.img} alt={p.inside.shotAlt} loading="lazy" width="1200" height="750" />
-          </a>
-        </div>
-        <div class="inside-cols">
-          {
-            p.inside.cols.map((col) => (
-              <div>
-                <h3 class="inside-col-h">{col.h}</h3>
-                <ul class={col.todo ? 'todo' : undefined}>
-                  {col.items.map((it) => (
-                    <li>{it}</li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
-        </div>
-      </article>
     </div>
   </section>
 

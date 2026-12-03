@@ -33,48 +33,6 @@ export const products = {
         tags: ['JavaScript', 'PWA', 'SEO'],
       },
     ],
-    inside: {
-      kind: 'Por dentro do projeto',
-      title: 'Calculadora RPN: da dor à solução',
-      text: 'O site que eu usava nas aulas era antigo, cortava as teclas no celular e era difícil de aprender. Então fiz o meu.',
-      open: 'Abrir a calculadora ↗',
-      lessons: 'Ver as aulas ↗',
-      lessonsHref: 'https://calculadora-rpn.pages.dev/aulas/',
-      shotAlt: 'Calculadora RPN: de graça, sem internet, no navegador ou baixada',
-      openLabel: 'Abrir a Calculadora RPN',
-      cols: [
-        {
-          h: 'O que tem de diferente',
-          todo: false,
-          items: [
-            'É um produto meu, aberto a qualquer pessoa, e não um site para um cliente.',
-            'Sem framework e sem dependências: 99 de desempenho no Lighthouse em celular.',
-            'As contas rodam no aparelho, e as 14 aulas são conferidas no motor a cada publicação: se uma não bate, o site não sai.',
-            'Instala direto do navegador e funciona sem internet.',
-          ],
-        },
-        {
-          h: 'O que aprendi',
-          todo: false,
-          items: [
-            'Como o Google descobre, rastreia e indexa um site, com Search Console, sitemap e dados estruturados.',
-            'Como anúncio funciona por dentro: regras do AdSense, LGPD e pedir consentimento sem travar o uso.',
-            'Que recorte de câmera, barra de gestos e tela pequena são requisito, não detalhe.',
-            'Que cor e layout saem de quem usa: escuro para estudar, claro para o projetor da sala.',
-          ],
-        },
-        {
-          h: 'O que falta',
-          todo: true,
-          items: [
-            'Aparecer na busca do Google, liberada há pouco.',
-            'Aprovação do AdSense, em análise. Os anúncios ainda estão desligados.',
-            'Programação e títulos, as teclas PRICE e YTM.',
-            'Testar com uma turma de verdade.',
-          ],
-        },
-      ],
-    },
     ossEyebrow: 'Código aberto',
     ossTitle: 'Repositórios <em>abertos</em>',
     repos: [
@@ -119,48 +77,6 @@ export const products = {
         tags: ['JavaScript', 'PWA', 'SEO'],
       },
     ],
-    inside: {
-      kind: 'Inside the project',
-      title: 'RPN Calculator: from pain point to product',
-      text: 'The website I used in class was old, cut off the keys on mobile and was hard to learn. So I built my own.',
-      open: 'Open the calculator ↗',
-      lessons: 'See the lessons ↗',
-      lessonsHref: 'https://calculadora-rpn.pages.dev/aulas/',
-      shotAlt: 'RPN Calculator: free, offline, in the browser or installed',
-      openLabel: 'Open the RPN Calculator',
-      cols: [
-        {
-          h: 'What makes it different',
-          todo: false,
-          items: [
-            "It's my own product, open to anyone, not a website for a client.",
-            'No framework and no dependencies: 99 performance on mobile Lighthouse.',
-            'All math runs on the device, and the 14 lessons are checked against the engine on every release: if one fails, the site does not ship.',
-            'Installs straight from the browser and works offline.',
-          ],
-        },
-        {
-          h: 'What I learned',
-          todo: false,
-          items: [
-            'How Google discovers, crawls and indexes a site, with Search Console, sitemaps and structured data.',
-            'How ads work from the inside: AdSense rules, LGPD and asking for consent without blocking use.',
-            'That camera notches, gesture bars and small screens are requirements, not details.',
-            'That colors and layout come from the users: dark for studying, light for the classroom projector.',
-          ],
-        },
-        {
-          h: "What's next",
-          todo: true,
-          items: [
-            'Showing up in Google Search, enabled recently.',
-            'AdSense approval, under review. Ads are still off.',
-            'Programming and bonds: the PRICE and YTM keys.',
-            'Testing with a real class.',
-          ],
-        },
-      ],
-    },
     ossEyebrow: 'Open source',
     ossTitle: 'Public <em>repositories</em>',
     repos: [
@@ -205,48 +121,6 @@ export const products = {
         tags: ['JavaScript', 'PWA', 'SEO'],
       },
     ],
-    inside: {
-      kind: 'Hinter dem Projekt',
-      title: 'RPN-Rechner: vom Problem zum Produkt',
-      text: 'Die Website, die ich im Unterricht benutzt habe, war alt, schnitt auf dem Handy die Tasten ab und war schwer zu lernen. Also habe ich meine eigene gebaut.',
-      open: 'Rechner öffnen ↗',
-      lessons: 'Lektionen ansehen ↗',
-      lessonsHref: 'https://calculadora-rpn.pages.dev/aulas/',
-      shotAlt: 'RPN-Rechner: kostenlos, offline, im Browser oder installiert',
-      openLabel: 'RPN-Rechner öffnen',
-      cols: [
-        {
-          h: 'Was ihn besonders macht',
-          todo: false,
-          items: [
-            'Ein eigenes Produkt, offen für alle, keine Website für einen Kunden.',
-            'Kein Framework, keine Abhängigkeiten: 99 Punkte Performance in Lighthouse auf dem Handy.',
-            'Die Rechnungen laufen auf dem Gerät, und die 14 Lektionen werden bei jeder Veröffentlichung gegen die Engine geprüft: Stimmt eine nicht, geht die Seite nicht online.',
-            'Lässt sich direkt aus dem Browser installieren und funktioniert offline.',
-          ],
-        },
-        {
-          h: 'Was ich gelernt habe',
-          todo: false,
-          items: [
-            'Wie Google eine Website findet, crawlt und indexiert, mit Search Console, Sitemap und strukturierten Daten.',
-            'Wie Werbung von innen funktioniert: AdSense-Regeln, LGPD und Einwilligung einholen, ohne die Nutzung zu blockieren.',
-            'Dass Kamera-Aussparung, Gestenleiste und kleine Bildschirme Anforderungen sind, keine Details.',
-            'Dass Farben und Layout von den Nutzern kommen: dunkel zum Lernen, hell für den Beamer im Kursraum.',
-          ],
-        },
-        {
-          h: 'Was noch fehlt',
-          todo: true,
-          items: [
-            'In der Google-Suche erscheinen, vor Kurzem freigegeben.',
-            'AdSense-Freigabe, in Prüfung. Die Werbung ist noch aus.',
-            'Programmierung und Anleihen: die Tasten PRICE und YTM.',
-            'Mit einem echten Kurs testen.',
-          ],
-        },
-      ],
-    },
     ossEyebrow: 'Open Source',
     ossTitle: 'Offene <em>Repositories</em>',
     repos: [
