@@ -49,7 +49,10 @@ const ogImage = abs('/assets/og.png')
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#0b0d10" />
-    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <!-- O Google só mostra ícone com lado múltiplo de 48 px -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
 
