@@ -30,7 +30,10 @@ const switcher = langs.map((l) => ({
 
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href={url('home', lang)} aria-label={t.home}>samuel<span>.molinari</span></a>
+    <a class="brand" href={url('home', lang)} aria-label={t.home}>
+      <img class="brand-escuro" src="/assets/sm-escuro.png" width="157" height="108" alt="" />
+      <img class="brand-claro" src="/assets/sm-claro.png" width="157" height="108" alt="" />
+    </a>
     <nav class="nav-links" aria-label={t.navLabel}>
       {
         links.map((l) => (

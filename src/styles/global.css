@@ -141,15 +141,24 @@ em {
   height: 64px;
 }
 
+/* Monograma SM: duas imagens, uma para cada tema */
 .brand {
-  font-family: var(--mono);
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-decoration: none;
-  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  flex: none;
 }
-.brand span {
-  color: var(--accent);
+.brand img {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+.brand .brand-claro,
+:root.light .brand .brand-escuro {
+  display: none;
+}
+:root.light .brand .brand-claro {
+  display: block;
 }
 
 .nav-links {
@@ -2215,8 +2224,8 @@ em {
 }
 
 @media (max-width: 380px) {
-  .brand {
-    font-size: 0.85rem;
+  .brand img {
+    height: 32px;
   }
   .lang-switch a {
     padding: 7px 7px;
