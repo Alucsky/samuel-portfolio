@@ -1971,8 +1971,7 @@ em {
   margin-bottom: 8px;
 }
 .mg-card p,
-.mg-note,
-.mg-versions {
+.mg-note {
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -2032,11 +2031,8 @@ em {
   max-width: 70ch;
   margin-bottom: 22px;
 }
-.mg-versions {
-  max-width: 70ch;
-  margin: 24px 0 32px;
-}
 .mg-gallery {
+  margin-top: 32px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;

@@ -25,7 +25,6 @@ export const memory = {
     lead: 'Fiz este jogo com pessoas cegas em mente. Um narrador fala o botão e a carta em que você está, e o jogo inteiro se joga só pelo teclado. O mouse funciona junto, no mesmo foco.',
     facts: [
       ['Nota 10', 'em Algoritmos 2'],
-      ['ExpoUT', 'candidato'],
       ['C + Allegro 5', 'Windows, Mac e Linux'],
     ],
     // Card na página de produtos
@@ -35,7 +34,7 @@ export const memory = {
     cardBadge: 'Acessível',
     cardName: 'Jogo da Memória para jogar sem ver a tela',
     cardText:
-      'Jogo da memória em C com Allegro 5, feito em Algoritmos 2 com pessoas cegas em mente. Um narrador fala cada botão e cada carta, e dá para jogar só pelo teclado. Nota 10 e candidato à ExpoUT.',
+      'Jogo da memória em C com Allegro 5, feito em Algoritmos 2 com pessoas cegas em mente. Um narrador fala cada botão e cada carta, e dá para jogar só pelo teclado. Nota 10.',
     cardImg: img.cover,
     settingsImg: img.settings,
     cardAlt: 'Tela inicial do Jogo da Memória, com o título em pixel art e três cartas viradas',
@@ -44,7 +43,7 @@ export const memory = {
 
     a11yEyebrow: '01 · Acessibilidade',
     a11yTitle: 'Feito para <em>jogar sem ver</em>',
-    a11yNote: 'Isto vale para a versão da ExpoUT, a completa. O narrador liga em Ajustes ou na tecla N.',
+    a11yNote: 'O narrador liga em Ajustes ou na tecla N.',
     a11y: [
       [
         'Um narrador que fala tudo',
@@ -76,8 +75,6 @@ export const memory = {
       ['Dois jogadores', 'Cada um com o seu cursor, na mesma mesa.'],
       ['Montar baralho', 'Editor de figuras 16×16 para criar as cartas e baralhos próprios.'],
     ],
-    versions:
-      'O projeto tem duas versões. A de entrega traz só o que o enunciado pede: menu, 18, 20 ou 22 cartas, pontuação, pausa, um jogo salvo e tela final. A da ExpoUT soma placar por baralho, vários jogos salvos, dois jogadores, narrador, efeitos sonoros, editor de figuras e baralhos próprios. Os prints são dela.',
     gallery: [
       { src: img.home, alt: 'Menu com novo jogo, montar baralho, placar, ajustes e sair', cap: 'Menu. Setas andam, Enter escolhe.' },
       { src: img.match, alt: 'Mesa de 22 cartas com um par achado e o cursor numa carta virada', cap: 'Mesa de 22 cartas, com o cursor numa carta virada.' },
@@ -106,7 +103,6 @@ export const memory = {
     lead: 'I made this game with blind players in mind. A narrator speaks the button and the card you are on, and the whole game plays with the keyboard alone. The mouse works too, on the same focus.',
     facts: [
       ['Grade 10', 'in Algorithms 2'],
-      ['ExpoUT', 'candidate'],
       ['C + Allegro 5', 'Windows, Mac and Linux'],
     ],
     cardEyebrow: 'University',
@@ -115,7 +111,7 @@ export const memory = {
     cardBadge: 'Accessible',
     cardName: 'A Memory Game you can play without seeing the screen',
     cardText:
-      'A memory game in C with Allegro 5, built for Algorithms 2 with blind players in mind. A narrator speaks every button and every card, and it plays with the keyboard alone. Grade 10 and an ExpoUT candidate.',
+      'A memory game in C with Allegro 5, built for Algorithms 2 with blind players in mind. A narrator speaks every button and every card, and it plays with the keyboard alone. Grade 10.',
     cardImg: img.cover,
     settingsImg: img.settings,
     cardAlt: 'Memory Game start screen, with the pixel art title and three flipped cards',
@@ -124,7 +120,7 @@ export const memory = {
 
     a11yEyebrow: '01 · Accessibility',
     a11yTitle: 'Made to <em>play without seeing</em>',
-    a11yNote: 'This applies to the ExpoUT version, the complete one. The narrator turns on in Settings or with the N key.',
+    a11yNote: 'The narrator turns on in Settings or with the N key.',
     a11y: [
       [
         'A narrator that speaks everything',
@@ -156,8 +152,6 @@ export const memory = {
       ['Two players', 'Each with their own cursor, on the same table.'],
       ['Deck builder', 'A 16×16 picture editor to create cards and your own decks.'],
     ],
-    versions:
-      'The project has two versions. The hand-in version has only what the assignment asks for: menu, 18, 20 or 22 cards, score, pause, one saved game and an end screen. The ExpoUT version adds a scoreboard per deck, several saved games, two players, the narrator, sound effects, a picture editor and your own decks. The screenshots are from it.',
     gallery: [
       { src: img.home, alt: 'Menu with new game, build deck, scoreboard, settings and quit', cap: 'Menu. Arrows move, Enter picks.' },
       { src: img.match, alt: 'A 22-card table with one pair found and the cursor on a flipped card', cap: 'A 22-card table, with the cursor on a flipped card.' },
@@ -186,7 +180,6 @@ export const memory = {
     lead: 'Ich habe dieses Spiel mit Blick auf blinde Spieler gebaut. Ein Sprecher nennt den Button und die Karte, auf denen du bist, und das ganze Spiel lässt sich nur mit der Tastatur spielen. Die Maus funktioniert auch, mit demselben Fokus.',
     facts: [
       ['Note 10', 'in Algorithmen 2'],
-      ['ExpoUT', 'Kandidat'],
       ['C + Allegro 5', 'Windows, Mac und Linux'],
     ],
     cardEyebrow: 'Hochschule',
@@ -195,7 +188,7 @@ export const memory = {
     cardBadge: 'Barrierefrei',
     cardName: 'Ein Memory-Spiel, das man ohne Blick auf den Bildschirm spielt',
     cardText:
-      'Ein Memory-Spiel in C mit Allegro 5, entstanden in Algorithmen 2 mit Blick auf blinde Spieler. Ein Sprecher nennt jeden Button und jede Karte, und es lässt sich nur mit der Tastatur spielen. Note 10 und ExpoUT-Kandidat.',
+      'Ein Memory-Spiel in C mit Allegro 5, entstanden in Algorithmen 2 mit Blick auf blinde Spieler. Ein Sprecher nennt jeden Button und jede Karte, und es lässt sich nur mit der Tastatur spielen. Note 10.',
     cardImg: img.cover,
     settingsImg: img.settings,
     cardAlt: 'Startbildschirm des Memory-Spiels mit dem Pixel-Art-Titel und drei aufgedeckten Karten',
@@ -204,7 +197,7 @@ export const memory = {
 
     a11yEyebrow: '01 · Barrierefreiheit',
     a11yTitle: 'Gebaut, um <em>ohne Blick</em> zu spielen',
-    a11yNote: 'Das gilt für die ExpoUT-Version, die vollständige. Den Sprecher schaltest du in den Einstellungen oder mit der Taste N ein.',
+    a11yNote: 'Den Sprecher schaltest du in den Einstellungen oder mit der Taste N ein.',
     a11y: [
       [
         'Ein Sprecher, der alles ansagt',
@@ -236,8 +229,6 @@ export const memory = {
       ['Zwei Spieler', 'Jeder mit eigenem Cursor, am selben Tisch.'],
       ['Deck bauen', 'Ein 16×16-Bildeditor für eigene Karten und Decks.'],
     ],
-    versions:
-      'Das Projekt hat zwei Versionen. Die Abgabeversion enthält nur, was die Aufgabe verlangt: Menü, 18, 20 oder 22 Karten, Punkte, Pause, ein gespeichertes Spiel und einen Endbildschirm. Die ExpoUT-Version ergänzt eine Rangliste pro Deck, mehrere gespeicherte Spiele, zwei Spieler, den Sprecher, Soundeffekte, einen Bildeditor und eigene Decks. Die Screenshots stammen aus ihr.',
     gallery: [
       { src: img.home, alt: 'Menü mit neuem Spiel, Deck bauen, Rangliste, Einstellungen und Beenden', cap: 'Menü. Pfeile bewegen, Enter wählt.' },
       { src: img.match, alt: 'Ein Tisch mit 22 Karten, ein gefundenes Paar und der Cursor auf einer aufgedeckten Karte', cap: 'Tisch mit 22 Karten, der Cursor auf einer aufgedeckten Karte.' },
