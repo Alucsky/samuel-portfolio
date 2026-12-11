@@ -9,6 +9,7 @@ O portfólio está em português, inglês e alemão. A página de criação de s
 - [Início](https://samuelmolinari.dev/): perfil, trabalho em destaque na Tog Lab e atalhos
 - [Sites para negócios](https://samuelmolinari.dev/sites/): criação de sites em Dois Vizinhos, Salto do Lontra, São Jorge d'Oeste e região
 - [Produtos](https://samuelmolinari.dev/produtos/): Pratada e Calculadora RPN
+- [Jogo da Memória](https://samuelmolinari.dev/produtos/jogo-da-memoria/): jogo em C com narrador, para jogar sem ver a tela (projeto da UTFPR)
 - [Carreira](https://samuelmolinari.dev/carreira/): experiência, formação e certificados
 - [Currículo](https://samuelmolinari.dev/curriculo.html): currículo completo
 
@@ -16,6 +17,7 @@ O portfólio está em português, inglês e alemão. A página de criação de s
 
 - [Home](https://samuelmolinari.dev/en/): profile and featured work
 - [Products](https://samuelmolinari.dev/en/products/): Pratada and RPN Calculator
+- [Memory Game](https://samuelmolinari.dev/en/products/memory-game/): a C game with a narrator, playable without seeing the screen (UTFPR project)
 - [Career](https://samuelmolinari.dev/en/career/): experience, education and certificates
 - [Resume](https://samuelmolinari.dev/en/resume.html): full resume
 
@@ -23,5 +25,6 @@ O portfólio está em português, inglês e alemão. A página de criação de s
 
 - [Start](https://samuelmolinari.dev/de/): Profil und ausgewählte Arbeit
 - [Produkte](https://samuelmolinari.dev/de/produkte/): Pratada und RPN-Rechner
+- [Memory-Spiel](https://samuelmolinari.dev/de/produkte/memory-spiel/): ein C-Spiel mit Sprecher, ohne Blick auf den Bildschirm spielbar (UTFPR-Projekt)
 - [Karriere](https://samuelmolinari.dev/de/karriere/): Erfahrung, Ausbildung und Zertifikate
 - [Lebenslauf](https://samuelmolinari.dev/de/lebenslauf.html): vollständiger Lebenslauf

@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHero from './PageHero.astro'
+import { type Lang, abs, url, htmlLang } from '../i18n/routes'
+import { memory } from '../i18n/memory'
+import { ui } from '../i18n/ui'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const m = memory[lang]
+const pageUrl = abs(url('memory', lang)!)
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    name: m.crumb,
+    url: pageUrl,
+    image: abs(m.cardImg),
+    description: m.description,
+    inLanguage: 'pt-BR',
+    genre: 'Memory game',
+    gamePlatform: ['Windows', 'macOS', 'Linux'],
+    accessibilityControl: ['fullKeyboardControl', 'fullMouseControl'],
+    author: { '@id': 'https://samuelmolinari.dev/#samuel' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: ui[lang].home, item: abs(url('home', lang)!) },
+      { '@type': 'ListItem', position: 2, name: ui[lang].products, item: abs(url('products', lang)!) },
+      { '@type': 'ListItem', position: 3, name: m.crumb, item: pageUrl },
+    ],
+  },
+]
+---
+
+<Base lang={lang} route="memory" title={m.title} description={m.description} jsonLd={jsonLd}>
+  <PageHero eyebrow={m.eyebrow} title={m.h1} lead={m.lead}>
+    <ul class="mg-facts">
+      {
+        m.facts.map(([b, t]) => (
+          <li>
+            <b>{b}</b> {t}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="hero-cta">
+      <a class="btn btn-ghost" href={url('products', lang)}><span aria-hidden="true">←</span> {m.back}</a>
+    </div>
+  </PageHero>
+
+  <section id="acessibilidade" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">{m.a11yEyebrow}</p>
+        <h2 set:html={m.a11yTitle} />
+        <p class="section-sub">{m.a11yNote}</p>
+      </header>
+      <div class="mg-a11y">
+        <div class="mg-cards">
+          {
+            m.a11y.map(([h, t]) => (
+              <article class="mg-card reveal">
+                <h3>{h}</h3>
+                <p>{t}</p>
+              </article>
+            ))
+          }
+          <p class="mg-note">{m.voiceNote}</p>
+        </div>
+        <div class="mg-pair">
+          {
+            m.top.map((g) => (
+              <figure class="mg-shot reveal">
+                <img src={g.src} alt={g.alt} loading="lazy" width="1200" height="900" />
+                <figcaption>{g.cap}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="o-jogo" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">{m.gameEyebrow}</p>
+        <h2 set:html={m.gameTitle} />
+        <p class="section-sub">{m.gameLead}</p>
+      </header>
+      <ul class="mg-list">
+        {
+          m.gameFacts.map(([b, t]) => (
+            <li class="reveal">
+              <b>{b}</b> {t}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mg-gallery">
+        {
+          m.gallery.map((g) => (
+            <figure class="mg-shot reveal">
+              <img src={g.src} alt={g.alt} loading="lazy" width="1200" height="900" />
+              <figcaption>{g.cap}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="por-dentro" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">{m.stackEyebrow}</p>
+        <h2 set:html={m.stackTitle} />
+      </header>
+      <ul class="mg-list mg-stack">
+        {m.stack.map((t) => <li class="reveal">{t}</li>)}
+      </ul>
+      <p class="tags">
+        {m.tags.map((t) => <span>{t}</span>)}
+      </p>
+    </div>
+  </section>
+</Base>
