@@ -73,10 +73,16 @@ const jsonLd = [
           }
           <p class="mg-note">{m.voiceNote}</p>
         </div>
-        <figure class="mg-shot reveal">
-          <img src={m.settingsImg} alt={m.settingsAlt} loading="lazy" width="1200" height="900" />
-          <figcaption>{m.settingsCap}</figcaption>
-        </figure>
+        <div class="mg-pair">
+          {
+            m.top.map((g) => (
+              <figure class="mg-shot reveal">
+                <img src={g.src} alt={g.alt} loading="lazy" width="1200" height="900" />
+                <figcaption>{g.cap}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>

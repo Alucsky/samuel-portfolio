@@ -1996,9 +1996,9 @@ em {
   font-size: 0.88rem;
   border-top: 1px solid var(--line);
 }
-.mg-a11y .mg-shot {
-  position: sticky;
-  top: 90px;
+.mg-pair {
+  display: grid;
+  gap: 16px;
 }
 .mg-list {
   list-style: none;
@@ -2040,9 +2040,6 @@ em {
 @media (max-width: 960px) {
   .mg-a11y {
     grid-template-columns: 1fr;
-  }
-  .mg-a11y .mg-shot {
-    position: static;
   }
   .mg-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
