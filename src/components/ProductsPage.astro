@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro'
 import PageHero from './PageHero.astro'
 import { type Lang, abs, url, htmlLang } from '../i18n/routes'
 import { products } from '../i18n/products'
+import { memory } from '../i18n/memory'
 import { ui } from '../i18n/ui'
 import { breadcrumbs } from '../i18n/schema'
 
@@ -11,6 +12,7 @@ interface Props {
 }
 const { lang } = Astro.props
 const p = products[lang]
+const m = memory[lang]
 const [pratada, calc] = p.items
 const author = { '@id': 'https://samuelmolinari.dev/#samuel' }
 
@@ -90,6 +92,34 @@ const jsonLd = [
             </a>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <section id="faculdade" class="section section-tight">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">{m.cardEyebrow}</p>
+        <h2 set:html={m.cardTitle} />
+      </header>
+      <div class="projects projects-one">
+        <a class="project project-row reveal" href={url('memory', lang)}>
+          <div class="shot">
+            <img src={m.cardImg} alt={m.cardAlt} loading="lazy" width="1200" height="750" />
+          </div>
+          <div class="project-info">
+            <p class="project-kind">
+              <span class="wip">{m.cardBadge}</span> {m.cardKind}
+            </p>
+            <h3>
+              {m.cardName} <span aria-hidden="true">→</span>
+            </h3>
+            <p>{m.cardText}</p>
+            <p class="tags">
+              {m.tags.map((t) => <span>{t}</span>)}
+            </p>
+          </div>
+        </a>
       </div>
     </div>
   </section>

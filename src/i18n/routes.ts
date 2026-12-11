@@ -10,6 +10,7 @@ export const routes = {
   home: { pt: '/', en: '/en/', de: '/de/' },
   career: { pt: '/carreira/', en: '/en/career/', de: '/de/karriere/' },
   products: { pt: '/produtos/', en: '/en/products/', de: '/de/produkte/' },
+  memory: { pt: '/produtos/jogo-da-memoria/', en: '/en/products/memory-game/', de: '/de/produkte/memory-spiel/' },
   // Quem contrata site é negócio daqui: essa página fica só em português.
   sites: { pt: '/sites/' },
   resume: { pt: '/curriculo.html', en: '/en/resume.html', de: '/de/lebenslauf.html' },
