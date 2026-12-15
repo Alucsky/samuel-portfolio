@@ -13,7 +13,7 @@ export const person = {
   worksFor: { '@type': 'Organization', name: 'Tog Lab' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade Tecnológica Federal do Paraná' },
   knowsLanguage: ['pt-BR', 'en'],
-  sameAs: ['https://www.linkedin.com/in/samuel-molinari', 'https://github.com/Alucsky'],
+  sameAs: ['https://www.linkedin.com/in/samuel-molinari', 'https://github.com/Alucsky', 'https://www.instagram.com/samuelmolinari.sites'],
 }
 
 export function website(lang: Lang) {
